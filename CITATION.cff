@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this dataset or workflow, please cite the archived release DOI."
+title: "Archival Text and Word-Image Dataset for Kernel-Based Historical Document Analysis"
+authors:
+  - family-names: "Gałęzowski"
+    given-names: "Grzegorz"
+    affiliation: "Institute of National Remembrance, Branch Office in Lublin, Poland"
+year: 2026
+type: dataset
+repository-code: "https://github.com/gsgalezowski/quantum_archival"
+url: "https://github.com/gsgalezowski/quantum_archival"
+license: "CC-BY-4.0"
+keywords:
+  - archival science
+  - digital humanities
+  - historical document analysis
+  - handwritten text recognition
+  - Polish civil-registry records
+  - machine learning
+  - quantum kernels

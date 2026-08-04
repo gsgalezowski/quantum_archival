@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "dataset": "tokens from metric-book / parish civil-registry transcriptions, Krasnik (1918-1921), labeled via distant supervision (gazetteers + heuristics)",
+    "n_train": 588,
+    "n_test": 252,
+    "classes": [
+      "MONTH",
+      "NUMBER",
+      "OTHER",
+      "PERSON",
+      "PLACE",
+      "ROLE"
+    ],
+    "features": "HashingVectorizer char_wb (2,3)-gram, 64 features -> PCA to 4/8"
+  },
+  "results": [
+    {
+      "n_qubits": 4,
+      "feature_map": "zz",
+      "reps": 1,
+      "circuit_depth": 17,
+      "quantum": {
+        "accuracy": 0.8293650793650794,
+        "f1_macro": 0.8319437823780778,
+        "train_time_s": 0.250807523727417,
+        "infer_time_s": 0.11115074157714844
+      },
+      "classical_rbf": {
+        "accuracy": 0.7063492063492064,
+        "f1_macro": 0.7048801809823525,
+        "train_time_s": 0.003964662551879883,
+        "infer_time_s": 0.003771543502807617
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "z",
+      "reps": 1,
+      "circuit_depth": 2,
+      "quantum": {
+        "accuracy": 0.7023809523809523,
+        "f1_macro": 0.7008770919904842,
+        "train_time_s": 0.10550570487976074,
+        "infer_time_s": 0.043062448501586914
+      },
+      "classical_rbf": {
+        "accuracy": 0.7063492063492064,
+        "f1_macro": 0.7048801809823525,
+        "train_time_s": 0.0036628246307373047,
+        "infer_time_s": 0.003419637680053711
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "pauli_zzy",
+      "reps": 1,
+      "circuit_depth": 24,
+      "quantum": {
+        "accuracy": 0.7777777777777778,
+        "f1_macro": 0.778031907065876,
+        "train_time_s": 0.33441615104675293,
+        "infer_time_s": 0.14533257484436035
+      },
+      "classical_rbf": {
+        "accuracy": 0.7063492063492064,
+        "f1_macro": 0.7048801809823525,
+        "train_time_s": 0.0038030147552490234,
+        "infer_time_s": 0.003522157669067383
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "zz",
+      "reps": 1,
+      "circuit_depth": 41,
+      "quantum": {
+        "accuracy": 0.8928571428571429,
+        "f1_macro": 0.8950115616782283,
+        "train_time_s": 0.9538528919219971,
+        "infer_time_s": 0.41379523277282715
+      },
+      "classical_rbf": {
+        "accuracy": 0.7341269841269841,
+        "f1_macro": 0.7450106995212247,
+        "train_time_s": 0.0037527084350585938,
+        "infer_time_s": 0.0030736923217773438
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "z",
+      "reps": 1,
+      "circuit_depth": 2,
+      "quantum": {
+        "accuracy": 0.8452380952380952,
+        "f1_macro": 0.846074452898017,
+        "train_time_s": 0.19153809547424316,
+        "infer_time_s": 0.0841524600982666
+      },
+      "classical_rbf": {
+        "accuracy": 0.7341269841269841,
+        "f1_macro": 0.7450106995212247,
+        "train_time_s": 0.003714323043823242,
+        "infer_time_s": 0.002948284149169922
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "pauli_zzy",
+      "reps": 1,
+      "circuit_depth": 48,
+      "quantum": {
+        "accuracy": 0.8888888888888888,
+        "f1_macro": 0.890622032288699,
+        "train_time_s": 1.15193772315979,
+        "infer_time_s": 0.5060572624206543
+      },
+      "classical_rbf": {
+        "accuracy": 0.7341269841269841,
+        "f1_macro": 0.7450106995212247,
+        "train_time_s": 0.0039615631103515625,
+        "infer_time_s": 0.00330352783203125
+      }
+    }
+  ],
+  "classical_matched_tuned_control": {
+    "4": {
+      "note": "classical RBF SVM grid search on the same PCA-reduced feature budget used by the quantum kernel for this qubit count",
+      "best_params": {
+        "C": 100,
+        "gamma": "scale"
+      },
+      "accuracy": 0.7619047619047619,
+      "f1_macro": 0.7559351000004191,
+      "train_time_s": 0.3649404048919678
+    },
+    "8": {
+      "note": "classical RBF SVM grid search on the same PCA-reduced feature budget used by the quantum kernel for this qubit count",
+      "best_params": {
+        "C": 100,
+        "gamma": "scale"
+      },
+      "accuracy": 0.8531746031746031,
+      "f1_macro": 0.8458560760693473,
+      "train_time_s": 0.35904550552368164
+    }
+  },
+  "classical_full_dim_control": {
+    "note": "classical RBF SVM on the full 64 features (no PCA to qubit count) - an honest classical 'ceiling', not artificially limited to the qubit budget",
+    "default_params": {
+      "accuracy": 0.9087301587301587,
+      "f1_macro": 0.9098035223183444,
+      "train_time_s": 0.005339860916137695
+    },
+    "grid_searched": {
+      "best_params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "accuracy": 0.9246031746031746,
+      "f1_macro": 0.9237761453798014,
+      "train_time_s": 0.41779661178588867
+    }
+  },
+  "significance": {
+    "note": "95% CIs are percentile bootstrap over the test set (2000 resamples); McNemar tests use the exact binomial test on discordant pairs from the SAME test set (valid because every config shares one train/test split).",
+    "quantum_best": {
+      "accuracy": 0.8928571428571429,
+      "ci95": [
+        0.8531746031746031,
+        0.9285714285714286
+      ]
+    },
+    "classical_matched_budget": {
+      "accuracy": 0.7341269841269841,
+      "ci95": [
+        0.6785714285714286,
+        0.7896825396825397
+      ]
+    },
+    "classical_matched_budget_tuned": {
+      "accuracy": 0.8531746031746031,
+      "ci95": [
+        0.8095238095238095,
+        0.8968253968253969
+      ],
+      "best_params": {
+        "C": 100,
+        "gamma": "scale"
+      }
+    },
+    "classical_full_dim_tuned": {
+      "accuracy": 0.9246031746031746,
+      "ci95": [
+        0.8927579365079366,
+        0.9563492063492064
+      ]
+    },
+    "mcnemar_quantum_vs_matched_classical": {
+      "p_value": 1.6163814566157175e-07,
+      "only_quantum_correct": 50,
+      "only_classical_correct": 10
+    },
+    "mcnemar_quantum_vs_tuned_matched_classical": {
+      "p_value": 0.07551869750022888,
+      "only_quantum_correct": 18,
+      "only_classical_correct": 8
+    },
+    "mcnemar_quantum_vs_fulldim_classical": {
+      "p_value": 0.076812744140625,
+      "only_quantum_correct": 4,
+      "only_classical_correct": 12
+    }
+  },
+  "best_quantum_classification_report": "              precision    recall  f1-score   support\n\n       MONTH       1.00      1.00      1.00        42\n      NUMBER       1.00      0.86      0.92        42\n       OTHER       1.00      0.57      0.73        42\n      PERSON       0.61      1.00      0.76        42\n       PLACE       1.00      0.93      0.96        42\n        ROLE       1.00      1.00      1.00        42\n\n    accuracy                           0.89       252\n   macro avg       0.93      0.89      0.90       252\nweighted avg       0.93      0.89      0.90       252\n",
+  "best_classical_classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.93      0.95      0.94        42\n      NUMBER       0.82      0.76      0.79        42\n       OTHER       0.46      0.50      0.48        42\n      PERSON       0.39      0.48      0.43        42\n       PLACE       0.97      0.79      0.87        42\n        ROLE       1.00      0.93      0.96        42\n\n    accuracy                           0.73       252\n   macro avg       0.76      0.73      0.75       252\nweighted avg       0.76      0.73      0.75       252\n"
+}

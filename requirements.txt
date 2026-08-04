@@ -1,0 +1,9 @@
+qiskit>=2.5.0
+scikit-learn>=1.7.1
+numpy>=2.1.3
+scipy>=1.17.1
+Pillow>=12.3.0  # used by pilot3_archival_images/crop_words_from_scans.py
+
+# Optional, only needed to regenerate the figures in figures/generate_figures/:
+# matplotlib>=3.10.8
+# pylatexenc

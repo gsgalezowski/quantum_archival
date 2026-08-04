@@ -1,0 +1,160 @@
+{
+  "note": "Manual-gold validation. Training uses balanced weak labels after excluding all weak records whose (page, token) pair appears in the manual gold set.",
+  "manual_gold_label_quality": {
+    "n": 480,
+    "weak_matches_gold": 462,
+    "accuracy": 0.9625,
+    "gold_label_counts": {
+      "PLACE": 85,
+      "MONTH": 80,
+      "NUMBER": 82,
+      "ROLE": 84,
+      "PERSON": 74,
+      "OTHER": 75
+    },
+    "disagreements": {
+      "PERSON->PLACE": 5,
+      "PERSON->OTHER": 3,
+      "OTHER->PLACE": 2,
+      "PLACE->PERSON": 2,
+      "OTHER->NUMBER": 2,
+      "OTHER->ROLE": 4
+    }
+  },
+  "meta": {
+    "n_train_weak_excluding_gold_pairs": 588,
+    "n_test_gold": 480,
+    "train_label_counts": {
+      "OTHER": 98,
+      "PERSON": 98,
+      "MONTH": 98,
+      "NUMBER": 98,
+      "PLACE": 98,
+      "ROLE": 98
+    },
+    "test_label_counts": {
+      "PLACE": 85,
+      "MONTH": 80,
+      "NUMBER": 82,
+      "ROLE": 84,
+      "PERSON": 74,
+      "OTHER": 75
+    },
+    "features": "HashingVectorizer char_wb (2,3)-gram, 64 features -> PCA to 4/8 for matched quantum/classical; full64 for classical control"
+  },
+  "quantum_results": [
+    {
+      "n_qubits": 4,
+      "feature_map": "zz",
+      "circuit_depth": 17,
+      "accuracy": 0.8229166666666666,
+      "f1_macro": 0.817925128512031,
+      "train_time_s": 0.9793000221252441,
+      "infer_time_s": 0.7575476169586182
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "z",
+      "circuit_depth": 2,
+      "accuracy": 0.73125,
+      "f1_macro": 0.7263607830192793,
+      "train_time_s": 0.326845645904541,
+      "infer_time_s": 0.28023505210876465
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "pauli_zzy",
+      "circuit_depth": 24,
+      "accuracy": 0.8229166666666666,
+      "f1_macro": 0.8213013249787188,
+      "train_time_s": 1.1764309406280518,
+      "infer_time_s": 0.8826487064361572
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "zz",
+      "circuit_depth": 41,
+      "accuracy": 0.88125,
+      "f1_macro": 0.8837707756071155,
+      "train_time_s": 3.075864553451538,
+      "infer_time_s": 2.4993882179260254
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "z",
+      "circuit_depth": 2,
+      "accuracy": 0.88125,
+      "f1_macro": 0.8802845848552293,
+      "train_time_s": 0.5914244651794434,
+      "infer_time_s": 0.47493958473205566
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "pauli_zzy",
+      "circuit_depth": 48,
+      "accuracy": 0.88125,
+      "f1_macro": 0.8837707756071155,
+      "train_time_s": 3.738739490509033,
+      "infer_time_s": 3.0434138774871826
+    }
+  ],
+  "classical_matched_controls": {
+    "4": {
+      "default": {
+        "accuracy": 0.6958333333333333,
+        "f1_macro": 0.6858806482079259
+      },
+      "grid_searched": {
+        "best_params": {
+          "C": 100,
+          "gamma": "scale"
+        },
+        "accuracy": 0.8083333333333333,
+        "f1_macro": 0.8023156956704561
+      }
+    },
+    "8": {
+      "default": {
+        "accuracy": 0.83125,
+        "f1_macro": 0.8306213584589996
+      },
+      "grid_searched": {
+        "best_params": {
+          "C": 100,
+          "gamma": "scale"
+        },
+        "accuracy": 0.8770833333333333,
+        "f1_macro": 0.8722021409368966
+      }
+    }
+  },
+  "classical_full64_grid_searched": {
+    "best_params": {
+      "C": 10,
+      "gamma": "scale"
+    },
+    "accuracy": 0.9041666666666667,
+    "f1_macro": 0.9011532443780802
+  },
+  "best_quantum": {
+    "n_qubits": 8,
+    "feature_map": "zz",
+    "circuit_depth": 41,
+    "accuracy": 0.88125,
+    "f1_macro": 0.8837707756071155,
+    "train_time_s": 3.075864553451538,
+    "infer_time_s": 2.4993882179260254
+  },
+  "significance": {
+    "mcnemar_best_quantum_vs_tuned_matched_classical": {
+      "p_value": 0.8854334972865135,
+      "only_a_correct": 25,
+      "only_b_correct": 23
+    },
+    "mcnemar_best_quantum_vs_tuned_full64_classical": {
+      "p_value": 0.07075554598122835,
+      "only_a_correct": 10,
+      "only_b_correct": 21
+    }
+  }
+}

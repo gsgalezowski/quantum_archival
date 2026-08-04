@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "dataset": "sklearn.datasets.load_digits (UCI Optical Recognition of Handwritten Digits, 8x8 px, real handwriting)",
+    "n_train": 1257,
+    "n_test": 540,
+    "n_classes": 10,
+    "noise_model": "gauss(std=3.0) + 3% salt + 3x3 box blur, clip [0,16] (proxy for archival degradation: scan grain, stains, smeared ink)",
+    "kernel_simulation": "exact statevector fidelity kernel via qiskit.quantum_info.Statevector (no Aer, no shot noise - a noise-free upper bound on quantum-kernel quality at this circuit scale)"
+  },
+  "results": [
+    {
+      "n_qubits": 4,
+      "feature_map": "zz",
+      "reps": 1,
+      "circuit_depth": 17,
+      "quantum": {
+        "accuracy_clean": 0.8407407407407408,
+        "f1_macro_clean": 0.8400986928743865,
+        "accuracy_noisy": 0.16666666666666666,
+        "f1_macro_noisy": 0.1283545343446093,
+        "train_time_s": 0.5399782657623291,
+        "infer_time_s": 0.22834134101867676
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.8629629629629629,
+        "f1_macro_clean": 0.8628231001408132,
+        "accuracy_noisy": 0.15185185185185185,
+        "f1_macro_noisy": 0.10748315506169633,
+        "train_time_s": 0.008356332778930664,
+        "infer_time_s": 0.012917041778564453
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "zz",
+      "reps": 2,
+      "circuit_depth": 31,
+      "quantum": {
+        "accuracy_clean": 0.6814814814814815,
+        "f1_macro_clean": 0.6806321236651035,
+        "accuracy_noisy": 0.13518518518518519,
+        "f1_macro_noisy": 0.08021840347182009,
+        "train_time_s": 0.9595105648040771,
+        "infer_time_s": 0.40506958961486816
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.8629629629629629,
+        "f1_macro_clean": 0.8628231001408132,
+        "accuracy_noisy": 0.15185185185185185,
+        "f1_macro_noisy": 0.10748315506169633,
+        "train_time_s": 0.008229494094848633,
+        "infer_time_s": 0.012813329696655273
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "z",
+      "reps": 1,
+      "circuit_depth": 2,
+      "quantum": {
+        "accuracy_clean": 0.8592592592592593,
+        "f1_macro_clean": 0.8584526172319856,
+        "accuracy_noisy": 0.15,
+        "f1_macro_noisy": 0.1053766419531624,
+        "train_time_s": 0.22671747207641602,
+        "infer_time_s": 0.09551239013671875
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.8629629629629629,
+        "f1_macro_clean": 0.8628231001408132,
+        "accuracy_noisy": 0.15185185185185185,
+        "f1_macro_noisy": 0.10748315506169633,
+        "train_time_s": 0.008313417434692383,
+        "infer_time_s": 0.01330256462097168
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "z",
+      "reps": 2,
+      "circuit_depth": 4,
+      "quantum": {
+        "accuracy_clean": 0.7685185185185185,
+        "f1_macro_clean": 0.7669687511074545,
+        "accuracy_noisy": 0.11481481481481481,
+        "f1_macro_noisy": 0.05116798002178019,
+        "train_time_s": 0.3610680103302002,
+        "infer_time_s": 0.15922784805297852
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.8629629629629629,
+        "f1_macro_clean": 0.8628231001408132,
+        "accuracy_noisy": 0.15185185185185185,
+        "f1_macro_noisy": 0.10748315506169633,
+        "train_time_s": 0.008296966552734375,
+        "infer_time_s": 0.013068914413452148
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "pauli_zzy",
+      "reps": 1,
+      "circuit_depth": 24,
+      "quantum": {
+        "accuracy_clean": 0.8018518518518518,
+        "f1_macro_clean": 0.8015012839681666,
+        "accuracy_noisy": 0.12962962962962962,
+        "f1_macro_noisy": 0.07407533396311802,
+        "train_time_s": 0.7200419902801514,
+        "infer_time_s": 0.31023383140563965
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.8629629629629629,
+        "f1_macro_clean": 0.8628231001408132,
+        "accuracy_noisy": 0.15185185185185185,
+        "f1_macro_noisy": 0.10748315506169633,
+        "train_time_s": 0.008039236068725586,
+        "infer_time_s": 0.012914657592773438
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "pauli_zzy",
+      "reps": 2,
+      "circuit_depth": 45,
+      "quantum": {
+        "accuracy_clean": 0.7111111111111111,
+        "f1_macro_clean": 0.7089282229171472,
+        "accuracy_noisy": 0.15555555555555556,
+        "f1_macro_noisy": 0.12144358951853787,
+        "train_time_s": 1.9450604915618896,
+        "infer_time_s": 1.7329354286193848
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.8629629629629629,
+        "f1_macro_clean": 0.8628231001408132,
+        "accuracy_noisy": 0.15185185185185185,
+        "f1_macro_noisy": 0.10748315506169633,
+        "train_time_s": 0.015558242797851562,
+        "infer_time_s": 0.027361631393432617
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "zz",
+      "reps": 1,
+      "circuit_depth": 41,
+      "quantum": {
+        "accuracy_clean": 0.9314814814814815,
+        "f1_macro_clean": 0.9302003967695154,
+        "accuracy_noisy": 0.5703703703703704,
+        "f1_macro_noisy": 0.5532142992991194,
+        "train_time_s": 6.0768351554870605,
+        "infer_time_s": 2.5889029502868652
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.9629629629629629,
+        "f1_macro_clean": 0.9624857683099506,
+        "accuracy_noisy": 0.5222222222222223,
+        "f1_macro_noisy": 0.5015912516482313,
+        "train_time_s": 0.018198490142822266,
+        "infer_time_s": 0.024564743041992188
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "zz",
+      "reps": 2,
+      "circuit_depth": 67,
+      "quantum": {
+        "accuracy_clean": 0.6314814814814815,
+        "f1_macro_clean": 0.6349050214304295,
+        "accuracy_noisy": 0.17962962962962964,
+        "f1_macro_noisy": 0.1652905054558326,
+        "train_time_s": 11.866168975830078,
+        "infer_time_s": 5.07290506362915
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.9629629629629629,
+        "f1_macro_clean": 0.9624857683099506,
+        "accuracy_noisy": 0.5222222222222223,
+        "f1_macro_noisy": 0.5015912516482313,
+        "train_time_s": 0.018353939056396484,
+        "infer_time_s": 0.02981400489807129
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "z",
+      "reps": 1,
+      "circuit_depth": 2,
+      "quantum": {
+        "accuracy_clean": 0.9592592592592593,
+        "f1_macro_clean": 0.9587306152926981,
+        "accuracy_noisy": 0.4759259259259259,
+        "f1_macro_noisy": 0.4505341386152292,
+        "train_time_s": 1.1692404747009277,
+        "infer_time_s": 0.4954993724822998
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.9629629629629629,
+        "f1_macro_clean": 0.9624857683099506,
+        "accuracy_noisy": 0.5222222222222223,
+        "f1_macro_noisy": 0.5015912516482313,
+        "train_time_s": 0.01834869384765625,
+        "infer_time_s": 0.024582386016845703
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "z",
+      "reps": 2,
+      "circuit_depth": 4,
+      "quantum": {
+        "accuracy_clean": 0.8944444444444445,
+        "f1_macro_clean": 0.8933045315763591,
+        "accuracy_noisy": 0.16296296296296298,
+        "f1_macro_noisy": 0.1150740401351977,
+        "train_time_s": 2.097496271133423,
+        "infer_time_s": 0.8970110416412354
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.9629629629629629,
+        "f1_macro_clean": 0.9624857683099506,
+        "accuracy_noisy": 0.5222222222222223,
+        "f1_macro_noisy": 0.5015912516482313,
+        "train_time_s": 0.018497467041015625,
+        "infer_time_s": 0.030488014221191406
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "pauli_zzy",
+      "reps": 1,
+      "circuit_depth": 48,
+      "quantum": {
+        "accuracy_clean": 0.9222222222222223,
+        "f1_macro_clean": 0.9221462132547495,
+        "accuracy_noisy": 0.2518518518518518,
+        "f1_macro_noisy": 0.19586325043749953,
+        "train_time_s": 7.395734548568726,
+        "infer_time_s": 3.1705706119537354
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.9629629629629629,
+        "f1_macro_clean": 0.9624857683099506,
+        "accuracy_noisy": 0.5222222222222223,
+        "f1_macro_noisy": 0.5015912516482313,
+        "train_time_s": 0.020008087158203125,
+        "infer_time_s": 0.026221036911010742
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "pauli_zzy",
+      "reps": 2,
+      "circuit_depth": 81,
+      "quantum": {
+        "accuracy_clean": 0.5425925925925926,
+        "f1_macro_clean": 0.5510737292648065,
+        "accuracy_noisy": 0.1685185185185185,
+        "f1_macro_noisy": 0.14957269835500095,
+        "train_time_s": 14.469373941421509,
+        "infer_time_s": 6.1893556118011475
+      },
+      "classical_rbf": {
+        "accuracy_clean": 0.9629629629629629,
+        "f1_macro_clean": 0.9624857683099506,
+        "accuracy_noisy": 0.5222222222222223,
+        "f1_macro_noisy": 0.5015912516482313,
+        "train_time_s": 0.018459796905517578,
+        "infer_time_s": 0.024671554565429688
+      }
+    }
+  ],
+  "significance": {
+    "note": "95% CIs are percentile bootstrap over the test set (2000 resamples); McNemar tests use the exact binomial test on discordant pairs (valid because every config shares the same train/test split).",
+    "clean_data_best_quantum_vs_classical": {
+      "config": "8q z reps=1",
+      "quantum_accuracy": 0.9592592592592593,
+      "quantum_ci95": [
+        0.9425925925925925,
+        0.975925925925926
+      ],
+      "classical_accuracy": 0.9629629629629629,
+      "classical_ci95": [
+        0.9462962962962963,
+        0.9778240740740738
+      ],
+      "mcnemar_p_value": 0.7265625,
+      "only_quantum_correct": 3,
+      "only_classical_correct": 5
+    },
+    "noisy_data_best_quantum_vs_classical": {
+      "config": "8q zz reps=1",
+      "quantum_accuracy": 0.5703703703703704,
+      "quantum_ci95": [
+        0.5296296296296297,
+        0.6092592592592593
+      ],
+      "classical_accuracy": 0.5222222222222223,
+      "classical_ci95": [
+        0.48148148148148145,
+        0.562962962962963
+      ],
+      "mcnemar_p_value": 0.026735172855975407,
+      "only_quantum_correct": 77,
+      "only_classical_correct": 51
+    }
+  }
+}

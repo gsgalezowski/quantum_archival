@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "dataset": "Real cropped word images from the Kraśnik civil-registry scans (archivist-verified, see pilot3_archiwalne_wycinki/DO_ARCHIWISTY/lista_robocza.csv). Not committed to this repository -- see data/README.md.",
+    "classes": [
+      "MONTH",
+      "NUMBER",
+      "OTHER",
+      "PERSON",
+      "PLACE",
+      "ROLE"
+    ],
+    "n_total": 144,
+    "n_train": 100,
+    "n_test": 44,
+    "image_size": "8x8 (resized, grayscale, ink-inverted to match sklearn-digits convention)",
+    "kernel_simulation": "exact statevector fidelity kernel via qiskit.quantum_info.Statevector (no Aer, no shot noise -- a noise-free upper bound at this circuit scale)",
+    "caveat": "N=144 across 6 classes is small; treat accuracy differences here as exploratory, not a robust estimate. This pilot's value is in showing the pipeline runs end-to-end on genuine archival handwriting, not the digit proxy."
+  },
+  "results": [
+    {
+      "n_qubits": 4,
+      "feature_map": "zz",
+      "reps": 1,
+      "circuit_depth": 17,
+      "quantum": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.23075396825396824,
+        "train_time_s": 0.04533123970031738,
+        "infer_time_s": 0.01886606216430664
+      },
+      "classical_rbf": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20716374269005847,
+        "train_time_s": 0.0008599758148193359,
+        "infer_time_s": 0.00030112266540527344
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "zz",
+      "reps": 2,
+      "circuit_depth": 31,
+      "quantum": {
+        "accuracy": 0.29545454545454547,
+        "f1_macro": 0.2646125116713352,
+        "train_time_s": 0.07407069206237793,
+        "infer_time_s": 0.03322625160217285
+      },
+      "classical_rbf": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20716374269005847,
+        "train_time_s": 0.0008075237274169922,
+        "infer_time_s": 0.00029468536376953125
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "z",
+      "reps": 1,
+      "circuit_depth": 2,
+      "quantum": {
+        "accuracy": 0.2727272727272727,
+        "f1_macro": 0.2522921522921523,
+        "train_time_s": 0.0174558162689209,
+        "infer_time_s": 0.007494688034057617
+      },
+      "classical_rbf": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20716374269005847,
+        "train_time_s": 0.0007402896881103516,
+        "infer_time_s": 0.00028443336486816406
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "z",
+      "reps": 2,
+      "circuit_depth": 4,
+      "quantum": {
+        "accuracy": 0.29545454545454547,
+        "f1_macro": 0.2742408557625949,
+        "train_time_s": 0.026227474212646484,
+        "infer_time_s": 0.011544942855834961
+      },
+      "classical_rbf": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20716374269005847,
+        "train_time_s": 0.000705718994140625,
+        "infer_time_s": 0.00028705596923828125
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "pauli_zzy",
+      "reps": 1,
+      "circuit_depth": 24,
+      "quantum": {
+        "accuracy": 0.18181818181818182,
+        "f1_macro": 0.18152337858220213,
+        "train_time_s": 0.05597496032714844,
+        "infer_time_s": 0.024245738983154297
+      },
+      "classical_rbf": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20716374269005847,
+        "train_time_s": 0.0007216930389404297,
+        "infer_time_s": 0.00028395652770996094
+      }
+    },
+    {
+      "n_qubits": 4,
+      "feature_map": "pauli_zzy",
+      "reps": 2,
+      "circuit_depth": 45,
+      "quantum": {
+        "accuracy": 0.18181818181818182,
+        "f1_macro": 0.18183940242763774,
+        "train_time_s": 0.10424566268920898,
+        "infer_time_s": 0.04489254951477051
+      },
+      "classical_rbf": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20716374269005847,
+        "train_time_s": 0.0007290840148925781,
+        "infer_time_s": 0.00028204917907714844
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "zz",
+      "reps": 1,
+      "circuit_depth": 41,
+      "quantum": {
+        "accuracy": 0.18181818181818182,
+        "f1_macro": 0.14030151946818614,
+        "train_time_s": 0.15536928176879883,
+        "infer_time_s": 0.06767892837524414
+      },
+      "classical_rbf": {
+        "accuracy": 0.25,
+        "f1_macro": 0.23677368383250738,
+        "train_time_s": 0.000873565673828125,
+        "infer_time_s": 0.0002923011779785156
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "zz",
+      "reps": 2,
+      "circuit_depth": 67,
+      "quantum": {
+        "accuracy": 0.20454545454545456,
+        "f1_macro": 0.16067538126361655,
+        "train_time_s": 0.30417656898498535,
+        "infer_time_s": 0.13311004638671875
+      },
+      "classical_rbf": {
+        "accuracy": 0.25,
+        "f1_macro": 0.23677368383250738,
+        "train_time_s": 0.00109100341796875,
+        "infer_time_s": 0.00029349327087402344
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "z",
+      "reps": 1,
+      "circuit_depth": 2,
+      "quantum": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.21271256923430837,
+        "train_time_s": 0.032640695571899414,
+        "infer_time_s": 0.014092445373535156
+      },
+      "classical_rbf": {
+        "accuracy": 0.25,
+        "f1_macro": 0.23677368383250738,
+        "train_time_s": 0.0008792877197265625,
+        "infer_time_s": 0.0003120899200439453
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "z",
+      "reps": 2,
+      "circuit_depth": 4,
+      "quantum": {
+        "accuracy": 0.22727272727272727,
+        "f1_macro": 0.20697167755991286,
+        "train_time_s": 0.05720925331115723,
+        "infer_time_s": 0.025030851364135742
+      },
+      "classical_rbf": {
+        "accuracy": 0.25,
+        "f1_macro": 0.23677368383250738,
+        "train_time_s": 0.0015976428985595703,
+        "infer_time_s": 0.0005884170532226562
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "pauli_zzy",
+      "reps": 1,
+      "circuit_depth": 48,
+      "quantum": {
+        "accuracy": 0.18181818181818182,
+        "f1_macro": 0.14814814814814814,
+        "train_time_s": 0.5943148136138916,
+        "infer_time_s": 0.27666807174682617
+      },
+      "classical_rbf": {
+        "accuracy": 0.25,
+        "f1_macro": 0.23677368383250738,
+        "train_time_s": 0.0016314983367919922,
+        "infer_time_s": 0.0006151199340820312
+      }
+    },
+    {
+      "n_qubits": 8,
+      "feature_map": "pauli_zzy",
+      "reps": 2,
+      "circuit_depth": 81,
+      "quantum": {
+        "accuracy": 0.1590909090909091,
+        "f1_macro": 0.13030303030303034,
+        "train_time_s": 1.166435956954956,
+        "infer_time_s": 0.5172410011291504
+      },
+      "classical_rbf": {
+        "accuracy": 0.25,
+        "f1_macro": 0.23677368383250738,
+        "train_time_s": 0.0015347003936767578,
+        "infer_time_s": 0.000560760498046875
+      }
+    }
+  ],
+  "significance": {
+    "note": "Sample size is very small (144 images, 24/class; ~43 test images after a stratified 70/30 split). 95% CIs are percentile bootstrap (2000 resamples); McNemar uses the exact binomial test on discordant pairs. Read all of this as exploratory -- wide, likely overlapping intervals are expected at this N, not a defect in the analysis.",
+    "best_quantum_vs_classical": {
+      "config": "4q zz reps=2",
+      "quantum_accuracy": 0.29545454545454547,
+      "quantum_ci95": [
+        0.1590909090909091,
+        0.4318181818181818
+      ],
+      "classical_accuracy": 0.22727272727272727,
+      "classical_ci95": [
+        0.11363636363636363,
+        0.36363636363636365
+      ],
+      "mcnemar_p_value": 0.5810546875,
+      "only_quantum_correct": 8,
+      "only_classical_correct": 5
+    }
+  }
+}

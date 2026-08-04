@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{authblk}
+
+\graphicspath{{figures/}{../figures/}}
+
+\lstdefinestyle{pystyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{teal},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+}
+\lstset{style=pystyle}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+}
+\emergencystretch=2em
+
+\title{Kernel-Based Methods for Historical Document Analysis:\\
+Exploratory Pilot Studies on Archival Text and Image Data}
+\author{Grzegorz Ga{\l}{\k e}zowski\\
+\small Institute of National Remembrance, Branch Office in Lublin, Poland\\
+\small \href{mailto:gsgalezowski@gmail.com}{gsgalezowski@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper studies whether standard quantum-kernel methods can be applied to historical-document analysis workflows. It reports three reproducible pilot studies: a handwritten-digit proxy experiment, an archival-token classification experiment using 99 pages of Polish civil-registry material from Kra\'{s}nik (1918--1921), and a small real-word-image experiment based on 144 hand-verified crops from the same archival source.
+
+All quantum results are exact statevector simulations of small circuits (4 or 8 qubits), not hardware experiments. The results do not support a claim of quantum advantage. The strongest finding is conditional: on archival-token classification, the best quantum kernel is competitive with a tuned RBF SVM under the same 8-dimensional PCA feature budget, but a tuned classical RBF SVM using the full 64-dimensional representation remains numerically stronger. A 480-token manual gold-label check preserves the same ordering. The real-word-image pilot is negative for both quantum and classical methods. The contribution is therefore methodological: it makes a quantum-kernel workflow concrete for archival and historical-document data while documenting the limits that must be addressed before stronger claims are possible.
+\end{abstract}
+
+\section{Introduction}
+
+Historical document analysis and archival science have adopted classical machine learning for OCR, handwritten text recognition (HTR), named-entity recognition, document retrieval, layout analysis, and knowledge-graph construction. In contrast, quantum machine learning has so far developed largely outside the archival and digital-humanities communities. The result is a gap that is not necessarily scientific in origin: archivists and historians rarely have practical exposure to quantum computing, while QML researchers rarely encounter archival records as an application domain.
+
+In a targeted search of quantum-machine-learning and historical-document-analysis literature, we found no directly comparable study applying quantum kernel methods to archival civil-registry material. This should be read narrowly: the claim is about the literature searched for this pilot, not about all document-analysis, archival-science, or digital-humanities venues. The intended contribution is therefore not a quantum-computing breakthrough, but a cautious benchmark that makes the technology concrete for an archival and historical-document setting.
+
+This paper treats that gap as an opportunity for a cautious feasibility study. The goal is not to argue that quantum computers currently improve archival workflows. They do not, at least not on the evidence presented here. The goal is more limited:
+
+\begin{enumerate}
+  \item to test whether standard quantum-kernel methods can be applied, without special modification, to data structures that occur in historical-document workflows;
+  \item to compare them against simple but explicit classical baselines;
+  \item to document failure modes, especially those caused by qubit-count bottlenecks, circuit depth, weak labels, and data leakage risks;
+  \item to identify which future archival tasks would be worth testing if larger simulators, better annotated data, or quantum hardware become available.
+\end{enumerate}
+
+The contribution is therefore empirical and methodological. It is not a survey, not a position paper, and not a claim of quantum advantage. The paper reports three reproducible pilot experiments and uses their limitations to define a safer follow-up agenda for archival science, historical-document analysis, and QML benchmarking.
+
+\section{Related Work and State of QML for Historical-Document Analysis}
+
+The motivating literature search covered QML surveys, quantum kernels and QSVMs, variational quantum classifiers, quantum NLP, quantum image processing, quantum OCR or MNIST-style handwriting work, QAOA and optimization, Grover-style search, quantum walks and graph methods, and the Qiskit Machine Learning ecosystem. Within that targeted search, we did not find a directly comparable study using QML on historical documents, parish registers, archival fonds, or genealogical civil records.
+
+This observation is used only to motivate the application domain. It does not imply that quantum kernels are expected to outperform classical methods on archival material, and it does not replace a full survey of historical document analysis.
+
+Relevant adjacent work falls into six groups:
+
+\begin{itemize}
+  \item \textbf{Quantum kernels and QSVMs.} Quantum-kernel classification \citep{rebentrost2013quantum} and later benchmarking work \citep{schnabel2024quantum} provide the direct method used here. Prior results on exponential concentration \citep{thanasilp2022exponential} are especially important for interpreting the depth collapse observed in Pilot 1. Related dequantization results \citep{sweke2023potential} bear on how strong a quantum-kernel claim can be.
+  \item \textbf{Variational quantum classifiers and feature maps.} Existing tutorials \citep{li2022quantum} and feature-map studies \citep{chen2022generating} motivate the use of \texttt{ZFeatureMap}, \texttt{ZZFeatureMap}, and Pauli feature maps.
+  \item \textbf{Quantum NLP.} Toolkits such as \texttt{lambeq} \citep{kartsaklis2021lambeq} and DisCoCat-style QNLP \citep{nausheen2025quantum} provide a possible future route for structured archival text, although they are not used in the present pilots.
+  \item \textbf{Quantum image processing and OCR-like benchmarks.} Prior work on quantum image representations \citep{anand2022quantum}, quantum edge detection \citep{yao2018quantum}, and MNIST-style classification \citep{rudolph2020generation,gharibyan2025quantum,riaz2023development,pal2022efficient} provides a technical neighbor to the image proxy experiment.
+  \item \textbf{Quantum optimization and search.} QAOA \citep{grange2022introduction,picariello2025quantum}, Grover-style search / information retrieval \citep{lebedev2020introductory}, and quantum walks \citep{verdon2019quantum,chakraborty2018finding} map naturally onto scheduling, retrieval, and graph-analysis problems in archives, but these are future directions rather than results of this paper.
+  \item \textbf{Classical historical document analysis.} HTR systems such as Transkribus/PyLaia and modern transformer-based OCR/HTR systems \citep{sun2024locr,li2024handwriting,kim2025early,garrido2025htrsurvey,meoded2025historicalhtr} remain the practical baseline for archival digitization work. Any future quantum-assisted method would need to be compared against these stronger classical systems, not only against the SVM baselines used in this pilot.
+\end{itemize}
+
+Additional context on the broader QML survey landscape \citep{wang2024comprehensive,abohashima2020classification,dimarcantonio2022quantum,kreplin2023squlearn,sahin2025qiskit,tasar2023machine,yu2026quantum} and on general quantum neural network / graph-learning approaches \citep{li2022quantum} informed the scope of this search without being directly used in the pilots.
+
+\section{Methods}
+\label{sec:methods}
+
+All three pilots use the same basic quantum-kernel pipeline.
+
+\begin{enumerate}
+  \item Raw features are reduced to $n$ dimensions by PCA, where $n$ is the number of simulated qubits ($n=4$ or $n=8$).
+  \item The reduced features are scaled to angles and encoded using a quantum feature map.
+  \item An exact fidelity kernel is computed from statevectors:
+  \begin{equation}
+    K(x,z) = \left| \langle \psi(z) \mid \psi(x) \rangle \right|^2 .
+  \end{equation}
+  \item The kernel matrix is passed to \texttt{sklearn.svm.SVC(kernel="precomputed")}.
+  \item The quantum-kernel SVM is compared with classical RBF SVM baselines.
+\end{enumerate}
+
+No quantum hardware, shot noise, or hardware-noise model is used. The quantum results are therefore best-case simulations for these small feature maps, not predictions of near-term hardware performance.
+
+\subsection{Quantum Feature Maps}
+
+\begin{lstlisting}
+from qiskit.circuit.library import zz_feature_map, z_feature_map, pauli_feature_map
+
+if fmap_name == "zz":
+    fmap = zz_feature_map(n_qubits, reps=reps)
+elif fmap_name == "z":
+    fmap = z_feature_map(n_qubits, reps=reps)
+elif fmap_name == "pauli_zzy":
+    fmap = pauli_feature_map(n_qubits, reps=reps, paulis=["Z", "ZZ", "Y"])
+\end{lstlisting}
+
+\subsection{Exact Fidelity Kernel}
+
+\begin{lstlisting}
+import numpy as np
+from qiskit.quantum_info import Statevector
+
+def statevector_matrix(feature_map, X):
+    """N x 2**n_qubits matrix of amplitudes, one row per sample."""
+    n = feature_map.num_qubits
+    V = np.zeros((len(X), 2 ** n), dtype=complex)
+    for i, x in enumerate(X):
+        bound = feature_map.assign_parameters(x)
+        V[i] = Statevector(bound).data
+    return V
+
+def fidelity_kernel(V1, V2):
+    """K[i, j] = |<psi_i|psi_j>|^2."""
+    gram = V1 @ V2.conj().T
+    return np.abs(gram) ** 2
+\end{lstlisting}
+
+Figure~\ref{fig:circuits} shows the three feature-map circuits used throughout this paper.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{circuit_z.pdf}
+  \\[0.4em]
+  \includegraphics[width=0.92\textwidth]{circuit_zz.pdf}
+  \\[0.4em]
+  \includegraphics[width=0.92\textwidth]{circuit_pauli_zzy.pdf}
+  \caption{The three quantum feature-map circuits used in all three pilots, drawn at 4 qubits for readability: \texttt{ZFeatureMap} (top), \texttt{ZZFeatureMap} (middle), and a Pauli feature map with $Z$, $ZZ$, $Y$ terms (bottom). The 8-qubit experiments use the same feature-map families at larger width.}
+  \label{fig:circuits}
+\end{figure}
+
+\section{Pilot Studies}
+\label{sec:pilot-studies}
+
+\subsection{Pilot 1: Handwritten-Image Proxy}
+
+\subsubsection{Data}
+
+The first pilot uses the \texttt{sklearn.datasets.load\_digits} corpus: 1{,}797 real handwritten digit images, 8$\times$8 pixels, and 10 classes. This is not archival handwriting. It is used only as a resolution-matched proxy for the kind of small isolated character images that a future archival-character experiment might use.
+
+The proxy is imperfect in several ways. Digits are not letters, isolated digits are easier than connected cursive handwriting, and the data are already cleanly segmented. The value of this pilot is therefore limited to testing the behavior of the quantum-kernel pipeline on a small handwritten-image task under controlled conditions.
+
+To approximate archival degradation, the test set is also evaluated after adding Gaussian noise, 3\% salt noise, and a 3$\times$3 box blur.
+
+\subsubsection{Results}
+
+Across 12 configurations (2 qubit counts $\times$ 3 feature maps $\times$ 2 circuit depths), the classical RBF baseline matches or beats the quantum kernel on clean data. The closest clean-data comparison is statistically indistinguishable. After correcting the degradation code to a true 3$\times$3 box blur, the best degraded-data quantum configuration is nominally ahead, but this should be read as exploratory because it is selected from multiple tested configurations:
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Best quantum & Classical RBF & McNemar $p$ \\
+\midrule
+Clean, 8 qubits, \texttt{ZFeatureMap}, reps=1 & 95.9\% & 96.3\% & 0.73 \\
+Degraded, 8 qubits, \texttt{ZZFeatureMap}, reps=1 & 57.0\% & 52.2\% & 0.027 \\
+\bottomrule
+\end{tabular}
+\caption{Pilot 1 headline comparisons.}
+\end{table}
+
+The clearest finding is the effect of depth. Increasing feature-map repetitions from 1 to 2 often causes large accuracy drops. For example, the 8-qubit Pauli feature map falls from 92.2\% to 54.3\% on clean data. This is consistent with prior warnings about concentration effects in quantum kernels \citep{thanasilp2022exponential} and is a practical caution for future archival experiments. Figure~\ref{fig:pilot1} shows accuracy across all 12 configurations and the depth-collapse effect.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\textwidth]{pilot1_accuracy_all_configs.pdf}
+  \includegraphics[width=0.48\textwidth]{pilot1_depth_collapse.pdf}
+  \caption{Pilot 1: accuracy across all 12 configurations (left) and the depth-collapse effect when feature-map repetitions increase from 1 to 2 (right).}
+  \label{fig:pilot1}
+\end{figure}
+
+\subsubsection{Interpretation}
+
+Pilot 1 provides no evidence that quantum kernels improve small handwritten-image classification. Its useful result is negative: simple classical baselines are at least as accurate and much faster, while deeper quantum circuits can become substantially worse.
+
+\subsection{Pilot 2: Entity Classification on Archival Text}
+\label{sec:pilot2}
+
+\subsubsection{Data}
+
+The second pilot uses real archival material: 99 pages from a civil-registry birth register (Archiwum Pa\'{n}stwowe w Lublinie, fonds ``Akta stanu cywilnego Parafii Rzymskokatolickiej w Kra\'{s}niku,'' unit signature 35/1850/0/2.1/24, ``Ksi\k{e}ga urodze\'{n},'' 1917--1921), sourced from Szukaj w Archiwach.\footnote{\url{https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927}, accessed 2026-07-05.} The 99 transcribed pages fall within 1918--1921, a subset of the cited unit's full 1917--1921 range. The pages were transcribed with Transkribus/PyLaia. The PAGE-XML annotations are line-level rather than word- or glyph-level, which makes reliable character isolation difficult for connected cursive handwriting. For that reason, this pilot uses transcribed text tokens rather than cropped letter images.
+
+The source material is highly formulaic, which reflects its administrative origin rather than a stylistic choice. Civil registration in this part of the Kingdom of Poland was introduced in 1810 under the Napoleonic Civil Code; the parish priest served concurrently as civil registrar, and each act followed a fixed bureaucratic template (declarant, witnesses, child, mother, date, and place, closing with a standard attestation formula). Acts from this period are written in Polish. Most pages contain birth records with repeated bureaucratic phrasing and recurring entity types such as names, places, months, numbers, and social roles.
+
+\subsubsection{Weak Labels}
+
+Tokens are labeled by distant supervision into six classes: PERSON, PLACE, MONTH, NUMBER, ROLE, OTHER.
+
+The labeling pipeline uses gazetteers for places, roles, months, and number words; capitalization heuristics for person names; and a stopword list for repeated boilerplate. After balancing the dominant OTHER class, the pilot uses 840 tokens, split into 588 training and 252 test tokens.
+
+These are weak labels, not expert annotations. This matters for interpretation. In particular, MONTH, PLACE, and ROLE are partly defined by string matching, while the model features are character n-grams of the same token. For those classes, the task partly measures whether a classifier can recover the rule used to generate the label.
+
+\subsubsection{Features and Baselines}
+
+Each token is represented with \texttt{HashingVectorizer} character 2-3-gram features (\texttt{char\_wb}, 64 dimensions). The quantum-kernel and matched-budget classical baselines both use PCA-reduced 4- or 8-dimensional versions of these features. For the matched-budget RBF baseline, both default hyperparameters and a 3-fold grid search over the same PCA-reduced representation are reported.
+
+Because classical methods are not naturally limited to the qubit count, an additional classical control is trained on the full 64-dimensional representation:
+
+\begin{lstlisting}
+from sklearn.model_selection import GridSearchCV
+from sklearn.svm import SVC
+
+svm_default = SVC(kernel="rbf").fit(X_train_full, y_train)
+
+grid = GridSearchCV(
+    SVC(kernel="rbf"),
+    {"C": [0.1, 1, 10, 100], "gamma": ["scale", "auto", 0.01, 0.1, 1]},
+    cv=3,
+).fit(X_train_full, y_train)
+best_classical_unrestricted = grid.best_estimator_
+\end{lstlisting}
+
+\subsubsection{Results}
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Model & Feature budget & Accuracy & Macro-F1 \\
+\midrule
+Classical RBF SVM, matched budget & 8 PCA dimensions & 73.4\% & 0.75 \\
+Classical RBF SVM, matched budget, grid search & 8 PCA dimensions & 85.3\% & 0.85 \\
+Quantum kernel, best configuration & 8 PCA dimensions & 89.3\% & 0.90 \\
+Classical RBF SVM, full representation & 64 dimensions & 90.9\% & 0.91 \\
+Classical RBF SVM, full representation, grid search & 64 dimensions & 92.5\% & 0.92 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Pilot 2 headline results.}
+\end{table}
+
+The quantum kernel substantially outperforms the default matched-budget classical baseline. The paired comparison is large and statistically significant: the quantum model is correct on 50 tokens missed by the default matched classical baseline, while that baseline is correct on 10 tokens missed by the quantum model (McNemar $p \approx 1.6\times10^{-7}$). After tuning the matched-budget RBF baseline on the same 8-dimensional PCA representation, the gap narrows to 89.3\% vs.\ 85.3\%; the paired comparison is suggestive but not conclusive (18 tokens correct only for the quantum model, 8 correct only for the tuned matched classical model; McNemar $p \approx 0.076$).
+
+The comparison changes when the classical model is allowed to use the full 64-dimensional feature representation. The tuned full-dimensional classical SVM reaches 92.5\%, numerically above the quantum result. The paired comparison is suggestive but not conclusive at this sample size: 12 tokens are correct only for the full-dimensional classical model, while 4 are correct only for the quantum model (McNemar $p \approx 0.08$). Figure~\ref{fig:pilot2} summarizes accuracy and per-class F1.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\textwidth]{pilot2_accuracy_comparison.pdf}
+  \includegraphics[width=0.48\textwidth]{pilot2_per_class_f1.pdf}
+  \caption{Pilot 2: accuracy comparison across models (left) and per-class F1 (right).}
+  \label{fig:pilot2}
+\end{figure}
+
+\paragraph{Additional classical baselines.} For a broader comparison, three further classical models were trained on the full 64-dimensional representation, using an independently drawn balanced token-level split of the same design as the headline comparison (140 tokens per class, 70/30 train/test) but not the identical train/test indices, since the two evaluation scripts use different random-number generators under the same seed:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Model & Feature budget & Accuracy & Macro-F1 \\
+\midrule
+Logistic Regression & 64 dimensions & 88.1\% & 0.88 \\
+Linear SVC & 64 dimensions & 88.1\% & 0.88 \\
+$k$-NN ($k=5$) & 64 dimensions & 86.1\% & 0.85 \\
+RBF SVM, full representation (independent draw) & 64 dimensions & 94.8\% & 0.95 \\
+\bottomrule
+\end{tabular}
+\caption{Additional classical baselines, token-level split. The RBF-SVM row uses an independently sampled balanced token set and shows that its accuracy is not an artifact of one particular random draw: two independent draws, evaluated by two different scripts, give full-representation RBF-SVM accuracy in a consistent 90.9--94.8\% band.}
+\end{table}
+
+These baselines fall in the same range as the full-representation RBF-SVM baseline above, reinforcing that the quantum kernel's advantage in this pilot is specific to the matched, low-dimensional feature budget, not a general property of the classification task that a stronger classical model at full dimensionality would fail to reach.
+
+\paragraph{Page-level split.} Section~\ref{sec:threats-leakage} raises a leakage concern: a random token-level split can place near-duplicate template contexts in both train and test. As a check, the same classical models were evaluated on a page-level split of the full weakly-labeled corpus (14{,}803 tokens before class balancing; 10{,}402 training / 4{,}401 test tokens drawn from disjoint pages), rather than the smaller, balanced 840-token sample used for the headline comparison above:
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Model & Feature budget & Accuracy & Macro-F1 \\
+\midrule
+Logistic Regression & 64 dimensions & 87.8\% & 0.91 \\
+Linear SVC & 64 dimensions & 87.8\% & 0.91 \\
+RBF SVM, full representation & 64 dimensions & 98.3\% & 0.99 \\
+$k$-NN ($k=5$) & 64 dimensions & 96.7\% & 0.97 \\
+\bottomrule
+\end{tabular}
+\caption{Additional classical baselines, page-level split.}
+\end{table}
+
+Accuracy is higher here than under the token-level split above for every model, most sharply for the RBF-SVM and $k$-NN baselines. This should not be read as evidence that page-level evaluation is easier or that leakage is absent: the page-level check uses roughly twelve times more training data, the full (larger, more imbalanced) label distribution rather than the balanced 840-token sample, and no quantum-kernel model was evaluated at this scale (a 64-dimensional exact statevector kernel is well beyond the qubit counts used elsewhere in this paper). What this check does establish is that classical models trained on character n-gram features remain accurate on entirely unseen pages, which is a necessary but not sufficient condition for ruling out severe template leakage. A page-level split evaluated at matched sample size, alongside a quantum-kernel model at the same qubit budget, is left for future work (Section~\ref{sec:future-work}).
+
+\paragraph{Manual gold-label check.} After the main pilot was completed, a 480-token manual gold-label set was filled in from the generated annotation template (80 weak-label candidates per class). The manual labels agree with the weak labels in 462 of 480 cases (96.3\%). The disagreements are concentrated in plausible boundary cases: PERSON$\rightarrow$PLACE (5), OTHER$\rightarrow$ROLE (4), PERSON$\rightarrow$OTHER (3), OTHER$\rightarrow$PLACE (2), PLACE$\rightarrow$PERSON (2), and OTHER$\rightarrow$NUMBER (2).
+
+As a robustness check, models were trained on a balanced weak-label sample after excluding all weak records whose (page, token) pair appeared in the manual gold set, then tested on the 480 gold labels:
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Model & Feature budget & Accuracy on gold labels & Macro-F1 \\
+\midrule
+Classical RBF SVM, matched budget, grid search & 8 PCA dimensions & 87.7\% & 0.87 \\
+Quantum kernel, best configuration & 8 PCA dimensions & 88.1\% & 0.88 \\
+Classical RBF SVM, full representation, grid search & 64 dimensions & 90.4\% & 0.90 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Manual gold-label validation for Pilot 2. Training uses weak labels but excludes all weak records whose (page, token) pair appears in the gold test set.}
+\end{table}
+
+This gold-label check strengthens the weak-supervision result without changing its interpretation. The best quantum kernel and the tuned matched-budget RBF SVM are effectively tied on the gold test (McNemar $p \approx 0.89$), while the tuned full-representation RBF SVM remains numerically ahead of the quantum result, again suggestive but not conclusive at this sample size (McNemar $p \approx 0.071$).
+
+\subsubsection{Interpretation}
+
+Pilot 2 should not be summarized as ``quantum wins.'' A safer interpretation is:
+
+\begin{enumerate}
+  \item Under an artificial but explicit qubit-sized feature bottleneck, the quantum kernel extracts more useful structure than an RBF SVM from the same compressed representation.
+  \item Once the classical method is allowed to use the full feature representation, it is numerically ahead.
+  \item The result is interesting because it identifies a conditional behavior under dimensionality constraints, not because it demonstrates an unconditional advantage.
+\end{enumerate}
+
+The most important unresolved question is whether the PERSON and OTHER improvements are genuine or are artifacts of weak-label construction, token repetition, or the train/test split. The manual gold-label check reduces this concern by showing high weak/gold agreement and similar model ordering on hand-checked labels, but a larger gold set and page-level or record-level split are still needed before this result should be treated as more than a pilot finding.
+
+\subsection{Pilot 3: Real Archival Word Images (Preliminary)}
+\label{sec:pilot3}
+
+This pilot is deliberately small and preliminary. It is included because it directly tests the planned real-character/word-image extension, not because it is powered to support strong conclusions.
+
+\subsubsection{Data}
+
+144 word images were cropped directly from the same Kra\'{s}nik scans used in Pilot 2, using the line-level polygon coordinates already present in the Transkribus PAGE-XML files plus a classical, non-AI image-processing step (vertical ink-projection gaps) to find word boundaries within a line. Word boundaries in connected cursive handwriting do not reliably reduce to column gaps: an initial automated pass produced usable crops for well under half of candidate tokens, and a majority of the final set required a human to draw the final crop from an already-narrowed line image. Every image in the final set was inspected and confirmed by a human annotator; several dozen automatically proposed crops were rejected as mismatched (wrong line, wrong word, or the token label conflicting with the true handwritten content) and are kept in a local rejected-crops folder for transparency rather than being discarded silently.
+
+The final set is balanced: 24 images for each of the same six classes used in Pilot 2 (PERSON, PLACE, MONTH, NUMBER, ROLE, OTHER), for a total of 144 images. This is far smaller than Pilot 1 (1{,}797 images) or Pilot 2 (840 tokens), and results here should be weighted accordingly. Figure~\ref{fig:pilot3data} shows example line annotations and word-segmentation crops.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.74\textwidth]{page_with_line_annotations.png}
+  \\[0.35em]
+  \includegraphics[width=0.74\textwidth]{word_segmentation_examples.png}
+  \caption{Top: a scanned page with PAGE-XML line annotations. Bottom: example word-segmentation crops used in Pilot 3.}
+  \label{fig:pilot3data}
+\end{figure}
+
+\subsubsection{Method}
+
+Each image is converted to grayscale, resized to 8$\times$8 pixels (matching Pilot 1's resolution for a direct methodological comparison), and ink-inverted so that higher pixel values correspond to more ink, consistent with the \texttt{sklearn} digits convention used in Pilot 1. The same PCA-to-$n$-qubits, quantum-feature-map, and exact-fidelity-kernel pipeline described in Section~\ref{sec:methods} is applied, with $n \in \{4, 8\}$ and the same three feature maps and depths as Pilot 1. No synthetic degradation is applied, since the source images are already real, imperfect archival handwriting.
+
+\subsubsection{Results}
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Model & Best accuracy & Macro-F1 \\
+\midrule
+Quantum kernel, best configuration (4 qubits, \texttt{ZZFeatureMap}, reps=2) & 29.5\% & 0.26 \\
+Classical RBF SVM (same configurations) & 22.7--25.0\% & 0.21--0.24 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Pilot 3 results. Chance level for six balanced classes is 16.7\%.}
+\end{table}
+
+Both methods are only modestly above chance, and the gap between them is not statistically significant (McNemar $p = 0.58$, on a test set of 44 images). The same 29.5\% quantum accuracy is also reached by a 4-qubit \texttt{ZFeatureMap} with reps=2, so the selected \texttt{ZZFeatureMap} configuration should not be overinterpreted.
+
+\subsubsection{Interpretation}
+
+This result should be read as informative rather than as a failure to report. Pilot 1 classifies digit \emph{identity} from pixel shape, where different digits have visibly different strokes. Pilot 2 classifies entity \emph{category} from character-level text features, where category is strongly correlated with recognizable substrings (month-name endings, capitalization patterns, gazetteer matches). Pilot 3 attempts to classify entity \emph{category} directly from pixel appearance -- and finds, at this resolution and sample size, little evidence that category is visually recoverable this way: a place name and a person's name written in the same hand, at 8$\times$8 resolution, do not obviously look different from each other.
+
+This is a useful negative result for planning future work: it suggests that a real character/word-image pilot with practical value would need either much higher resolution, a task better matched to visual structure (e.g.\ distinguishing scribal hands, or word-image duplicate/template detection as in the research agenda), or substantially more labeled examples than were feasible to hand-verify here. It does not by itself indicate anything about quantum-kernel methods specifically, since classical and quantum methods fail in the same way and to a similar degree.
+
+\section{Main Threats to Validity}
+
+The following issues materially limit the strength of the conclusions.
+
+\subsection{Weak Supervision and Label Circularity}
+
+Three classes in Pilot 2 are generated by near-string matching, and the classifier observes character n-grams from the same token. This creates partial circularity. The PERSON and OTHER classes are less directly circular, but they are still generated by heuristics and residual rules. The 480-token manual gold-label check suggests that the weak labels are mostly reliable, but it is still too small to replace a full expert-annotated evaluation set.
+
+\subsection{Possible Leakage Through Repeated Templates}
+\label{sec:threats-leakage}
+
+The civil-registry text is highly formulaic. A random token-level split can place very similar strings, names, or template contexts in both train and test. The current pilot therefore measures token-level classification under a convenient split, not robust generalization to unseen pages, acts, scribal hands, or archival books.
+
+A stronger evaluation should use page-level, record-level, or book-level splits.
+
+\subsection{Limited Classical Baselines}
+
+The classical baselines are intentionally simple SVM baselines. They are useful for a controlled quantum-kernel comparison, but they are not state of the art for historical NLP or document analysis. Future versions should include stronger classical baselines such as linear SVM or logistic regression on character n-grams, CRF-style sequence models, transformer NER models, and simple nearest-neighbor or cosine-similarity controls.
+
+\subsection{Single Split and Multiple Comparisons}
+
+All reported results use one fixed train/test split. Bootstrap confidence intervals and McNemar tests help quantify uncertainty on that split, but they do not replace repeated group cross-validation. The use of multiple feature maps and configurations also means that best-configuration results should be interpreted cautiously.
+
+\subsection{Proxy Image Data (Pilot 1) and Small Sample Size (Pilot 3)}
+
+Pilot 1 uses a digit dataset, not archival handwriting; it only tests whether the quantum-kernel pipeline behaves reasonably on a small handwritten-image benchmark. Pilot 3 uses genuine archival word images but only 144 of them (24 per class); its near-chance result should be read as a preliminary finding about task difficulty, not a well-powered negative result.
+
+\subsection{Noise-Free Simulation}
+
+All quantum kernels are computed by exact statevector simulation. This is a useful upper-bound experiment for the tested circuits, but it omits shot noise, device noise, transpilation constraints, queueing, calibration drift, and hardware-specific connectivity. The only robustness check currently related to noise is input-level degradation in Pilot 1: after Gaussian noise, salt noise, and blur are applied to the images, the best selected quantum configuration reaches 57.0\% accuracy and the corresponding classical RBF baseline reaches 52.2\%. This probes degradation of the data, not quantum-hardware noise. A hardware-noise study should therefore be treated as future work rather than as evidence already supplied by the present pilots.
+
+\subsection{Data Provenance and Release Scope}
+
+The source scans are public archival materials available through Szukaj w Archiwach and are cited at the unit level below. The repository release therefore focuses on code, transcriptions, derived labels, result files, figures, and scripts rather than redistributing the original scan files. Even when privacy risk is low because the records are more than 100 years old, provenance, attribution, transcription ownership, and repository licensing still matter.
+
+\section{Conclusion and Future Work}
+\label{sec:future-work}
+
+This paper does not show that quantum computers currently improve historical document analysis. It shows something narrower: standard quantum-kernel methods can be applied to real archival text data, their behavior can be benchmarked against classical baselines, and the resulting limitations are concrete enough to guide future work.
+
+The image-proxy pilot is mostly negative: classical SVMs are at least as accurate and faster, while deeper quantum feature maps can collapse in quality. The archival-token pilot is more interesting but still limited: quantum kernels outperform the default matched-budget classical SVM under an 8-dimensional bottleneck and remain numerically ahead after tuning that matched-budget baseline, but the tuned matched-budget gap is not conclusive and a full-dimensional classical SVM is numerically ahead. The real-word-image pilot is negative for both methods, close to chance level, and preliminary given its small size. Taken together, the three pilots are best understood as a feasibility study of quantum-kernel methods under severe dimensionality constraints and a low-resource, formulaic text/image domain, not as evidence of practical advantage.
+
+For archival science and digital humanities, the main value of this work is educational and exploratory: it makes the quantum-computing connection concrete without overselling it, and it is candid about where the current approach does not yet work (image-based category classification) as well as where it shows a conditional signal worth further study (token-based category classification under a feature-budget constraint). For QML researchers, the value is a small but real low-resource application domain with formulaic text, historical spelling variation, weak labels, a small manual gold check, and document-structure constraints.
+
+The most important follow-up experiments are concrete rather than speculative: extend the current 480-token manual gold set; evaluate page-level or record-level splits at matched sample sizes; compare against stronger historical-NLP baselines; run a larger and higher-resolution real-image study; add shot-noise and device-noise simulation; and test archival tasks that are better aligned with similarity search, such as template or duplicate-record detection. Optimization and graph-analysis ideas, including digitization scheduling and genealogical graph exploration, should be treated as separate future pilots rather than as results of the present paper.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Reproducibility and Release Scope}
+
+The repository contains code, raw JSON results, figure-generation scripts, and a rights-compatible dataset release scope. It includes:
+
+\begin{itemize}
+  \item exact scripts for all three pilots;
+  \item raw predictions or enough output to recompute McNemar tests;
+  \item train/test split identifiers;
+  \item package versions;
+  \item data provenance and reuse terms;
+  \item a clear license for code and data;
+  \item instructions for reproducing each table and figure.
+\end{itemize}
+
+\textbf{Repository URL:} \url{https://github.com/gsgalezowski/quantum_archival}
+
+\textbf{Code license:} MIT.
+
+\textbf{Data source:} Archiwum Pa\'{n}stwowe w Lublinie, Akta stanu cywilnego Parafii Rzymskokatolickiej w Kra\'{s}niku, unit ``Ksi\k{e}ga urodze\'{n}'' (signature 35/1850/0/2.1/24, archive-listed range 1917--1921), available through Szukaj w Archiwach, \url{https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927}, accessed 2026-07-05.
+
+\textbf{Data access and reuse terms:} the source scans are public archival materials made available through Szukaj w Archiwach, the official portal of the Polish State Archives. The repository cites the source unit and does not need to redistribute the original scans for reproducibility: readers can obtain them from the portal, while the code, transcriptions, derived labels, result files, and figure-generation scripts are released with the repository under the terms stated there.
+
+\textbf{Note on the 1917--1921 vs.\ 1918--1921 date range:} the cited unit spans 1917--1921 in full (345 scans); the 99-page working corpus used in this paper is a fragment of that unit and happens to fall in 1918--1921, consistent with the unit being one of eight birth-register volumes in the fonds jointly covering 1890--1921. The two figures describe different things (full unit vs.\ working subset) and are not in conflict.
+
+The repository also includes the completed 480-token manual gold-label file, helper scripts for checking it, classical and quantum gold-validation experiments, additional classical validation experiments (including page-level splits), and scripts for cropping and classifying the real word images used in Pilot 3.
+
+\end{document}
