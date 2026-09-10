@@ -1,31 +1,30 @@
-# Data and Code Licensing
+# Data and code licensing
 
 ## Code
 
-All source code in this repository is released under the MIT License. See
-`LICENSE`.
+All source code in this repository is released under the MIT License. See `LICENSE`.
 
-## Derived Data and Documentation
+## Derived data and documentation
 
-The transcriptions, weak labels, manual gold labels, figures, result files,
-README files, and documentation prepared for this repository are released
-under the Creative Commons Attribution 4.0 International License (CC BY 4.0),
-unless a file states otherwise.
+The author releases the author-created transcriptions, weak labels, manually reviewed audit file, figures, result files, README files, and documentation under the Creative Commons Attribution 4.0 International License (CC BY 4.0), unless a file states otherwise. The author manually created and verified the transcriptions and annotations.
+
+The bundled official PAGE XSD under `schema/` is an unchanged third-party
+standards resource and is not relicensed under CC BY 4.0 or MIT; see
+`schema/README.md` and its authoritative source.
 
 Recommended attribution:
 
-> Grzegorz Gałęzowski, *Archival Text and Word-Image Dataset for Kernel-Based
-> Historical Document Analysis*, 2026.
+> Grzegorz Gałęzowski, *Polish civil-register HTR text corpus and reproducible kernel workflow*, version 1.0.0, 2026.
 
-After the Zenodo record is created, please cite the Zenodo DOI.
+Please cite the exact version DOI used. The release-family concept DOI is <https://doi.org/10.5281/zenodo.21795493>.
 
-## Source Scans
+## Source scans and image derivatives
 
-The original archival scans are not included in this repository. They are
-public archival materials made available through Szukaj w Archiwach, the
-official digital archives portal of the Polish State Archives:
+The original archival scans and word-image crops are not included. The scans are made accessible by the Polish State Archives through Szukaj w Archiwach:
 
 <https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927>
 
-This repository identifies the source unit and provides derived research data,
-but it does not relicense the original scans.
+The Szukaj w Archiwach terms distinguish material in the public domain, material whose rights belong to the State Treasury and may be reused under the applicable public-sector rules, and restricted third-party material for which permission is required. They also state that, unless the item description says otherwise, material is treated as public domain. This repository does not include the original scans or word-image crops and makes no separate licence claim for them. Before publishing any release that includes images, verify the current item-level description and preserve the archive attribution and source identifiers.
+
+Official service terms (accessed 1 September 2026):
+<https://www.szukajwarchiwach.gov.pl/warunki-i-regulamin-serwisu>

@@ -1,0 +1,34 @@
+{
+  "title": "Manually Verified Polish Civil-Register Transcriptions and Weak Token Labels",
+  "upload_type": "dataset",
+  "description": "A deliberately small, collection-specific corpus of 100 manually checked Polish civil-register TXT transcriptions from Kraśnik with parallel PAGE-XML workflow exports. The release contains a frozen 480-row author-annotated token audit, provenance, checksums, documentation, a reproducible text workflow, and clearly marked historical image-pilot code/results whose source crops are not deposited. It is not a representative HTR benchmark, a gold-standard NER corpus, a word-image dataset, or evidence of quantum advantage. Source scans and word-image crops are not redistributed. Author-created data and documentation are CC BY 4.0; code is MIT.",
+  "creators": [
+    {
+      "name": "Gałęzowski, Grzegorz",
+      "affiliation": "Institute of National Remembrance, Branch Office in Lublin, Poland"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "archival science",
+    "digital humanities",
+    "historical document analysis",
+    "handwritten text recognition",
+    "Polish civil registers",
+    "weak supervision",
+    "reproducibility"
+  ],
+  "communities": [],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gsgalezowski/quantum_archival",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}

@@ -2,129 +2,129 @@
   "note": "Manual-gold validation. Training uses balanced weak labels after excluding all weak records whose (page, token) pair appears in the manual gold set.",
   "manual_gold_label_quality": {
     "n": 480,
-    "weak_matches_gold": 462,
-    "accuracy": 0.9625,
+    "weak_matches_gold": 469,
+    "accuracy": 0.9770833333333333,
     "gold_label_counts": {
-      "PLACE": 85,
+      "PLACE": 82,
       "MONTH": 80,
-      "NUMBER": 82,
-      "ROLE": 84,
+      "NUMBER": 81,
+      "ROLE": 80,
       "PERSON": 74,
-      "OTHER": 75
+      "OTHER": 83
     },
     "disagreements": {
-      "PERSON->PLACE": 5,
-      "PERSON->OTHER": 3,
-      "OTHER->PLACE": 2,
+      "PERSON->PLACE": 4,
+      "PERSON->OTHER": 4,
       "PLACE->PERSON": 2,
-      "OTHER->NUMBER": 2,
-      "OTHER->ROLE": 4
+      "OTHER->NUMBER": 1
     }
   },
   "meta": {
     "n_train_weak_excluding_gold_pairs": 588,
     "n_test_gold": 480,
     "train_label_counts": {
-      "OTHER": 98,
       "PERSON": 98,
-      "MONTH": 98,
-      "NUMBER": 98,
+      "ROLE": 98,
       "PLACE": 98,
-      "ROLE": 98
+      "MONTH": 98,
+      "OTHER": 98,
+      "NUMBER": 98
     },
     "test_label_counts": {
-      "PLACE": 85,
+      "PLACE": 82,
       "MONTH": 80,
-      "NUMBER": 82,
-      "ROLE": 84,
+      "NUMBER": 81,
+      "ROLE": 80,
       "PERSON": 74,
-      "OTHER": 75
+      "OTHER": 83
     },
-    "features": "HashingVectorizer char_wb (2,3)-gram, 64 features -> PCA to 4/8 for matched quantum/classical; full64 for classical control"
+    "features": "HashingVectorizer char_wb (2,3)-gram, 64 features -> PCA to 4/8 for matched quantum/classical; full64 for classical control",
+    "gold_unique_page_token_pairs_exact": 450,
+    "gold_unique_page_token_pairs_casefold": 449
   },
   "quantum_results": [
     {
       "n_qubits": 4,
       "feature_map": "zz",
       "circuit_depth": 17,
-      "accuracy": 0.8229166666666666,
-      "f1_macro": 0.817925128512031,
-      "train_time_s": 0.9793000221252441,
-      "infer_time_s": 0.7575476169586182
+      "accuracy": 0.8416666666666667,
+      "f1_macro": 0.8422085447925963,
+      "train_time_s": 0.2374436855316162,
+      "infer_time_s": 0.18752694129943848
     },
     {
       "n_qubits": 4,
       "feature_map": "z",
       "circuit_depth": 2,
-      "accuracy": 0.73125,
-      "f1_macro": 0.7263607830192793,
-      "train_time_s": 0.326845645904541,
-      "infer_time_s": 0.28023505210876465
+      "accuracy": 0.74375,
+      "f1_macro": 0.7474229758324231,
+      "train_time_s": 0.09945487976074219,
+      "infer_time_s": 0.10174322128295898
     },
     {
       "n_qubits": 4,
       "feature_map": "pauli_zzy",
       "circuit_depth": 24,
-      "accuracy": 0.8229166666666666,
-      "f1_macro": 0.8213013249787188,
-      "train_time_s": 1.1764309406280518,
-      "infer_time_s": 0.8826487064361572
+      "accuracy": 0.8479166666666667,
+      "f1_macro": 0.8500354546291534,
+      "train_time_s": 0.3293266296386719,
+      "infer_time_s": 0.27084994316101074
     },
     {
       "n_qubits": 8,
       "feature_map": "zz",
       "circuit_depth": 41,
-      "accuracy": 0.88125,
-      "f1_macro": 0.8837707756071155,
-      "train_time_s": 3.075864553451538,
-      "infer_time_s": 2.4993882179260254
+      "accuracy": 0.9083333333333333,
+      "f1_macro": 0.9113765362172045,
+      "train_time_s": 0.9479656219482422,
+      "infer_time_s": 0.7589199542999268
     },
     {
       "n_qubits": 8,
       "feature_map": "z",
       "circuit_depth": 2,
-      "accuracy": 0.88125,
-      "f1_macro": 0.8802845848552293,
-      "train_time_s": 0.5914244651794434,
-      "infer_time_s": 0.47493958473205566
+      "accuracy": 0.8791666666666667,
+      "f1_macro": 0.8815803091433869,
+      "train_time_s": 0.18248367309570312,
+      "infer_time_s": 0.14833736419677734
     },
     {
       "n_qubits": 8,
       "feature_map": "pauli_zzy",
       "circuit_depth": 48,
-      "accuracy": 0.88125,
-      "f1_macro": 0.8837707756071155,
-      "train_time_s": 3.738739490509033,
-      "infer_time_s": 3.0434138774871826
+      "accuracy": 0.9083333333333333,
+      "f1_macro": 0.9116495619243216,
+      "train_time_s": 1.1150798797607422,
+      "infer_time_s": 0.9088971614837646
     }
   ],
   "classical_matched_controls": {
     "4": {
       "default": {
-        "accuracy": 0.6958333333333333,
-        "f1_macro": 0.6858806482079259
+        "accuracy": 0.7208333333333333,
+        "f1_macro": 0.7276272716552282
       },
       "grid_searched": {
         "best_params": {
           "C": 100,
           "gamma": "scale"
         },
-        "accuracy": 0.8083333333333333,
-        "f1_macro": 0.8023156956704561
+        "accuracy": 0.81875,
+        "f1_macro": 0.8139897604185634
       }
     },
     "8": {
       "default": {
-        "accuracy": 0.83125,
-        "f1_macro": 0.8306213584589996
+        "accuracy": 0.7854166666666667,
+        "f1_macro": 0.7900999923510961
       },
       "grid_searched": {
         "best_params": {
           "C": 100,
-          "gamma": "scale"
+          "gamma": 1
         },
-        "accuracy": 0.8770833333333333,
-        "f1_macro": 0.8722021409368966
+        "accuracy": 0.8583333333333333,
+        "f1_macro": 0.8574815867907821
       }
     }
   },
@@ -133,28 +133,67 @@
       "C": 10,
       "gamma": "scale"
     },
-    "accuracy": 0.9041666666666667,
-    "f1_macro": 0.9011532443780802
+    "accuracy": 0.9416666666666667,
+    "f1_macro": 0.9409395115287172
   },
   "best_quantum": {
     "n_qubits": 8,
     "feature_map": "zz",
     "circuit_depth": 41,
-    "accuracy": 0.88125,
-    "f1_macro": 0.8837707756071155,
-    "train_time_s": 3.075864553451538,
-    "infer_time_s": 2.4993882179260254
+    "accuracy": 0.9083333333333333,
+    "f1_macro": 0.9113765362172045,
+    "train_time_s": 0.9479656219482422,
+    "infer_time_s": 0.7589199542999268
   },
   "significance": {
     "mcnemar_best_quantum_vs_tuned_matched_classical": {
-      "p_value": 0.8854334972865135,
-      "only_a_correct": 25,
-      "only_b_correct": 23
+      "p_value": 0.0022325516199429235,
+      "only_a_correct": 41,
+      "only_b_correct": 17
     },
     "mcnemar_best_quantum_vs_tuned_full64_classical": {
-      "p_value": 0.07075554598122835,
-      "only_a_correct": 10,
-      "only_b_correct": 21
+      "p_value": 0.005222879350185395,
+      "only_a_correct": 7,
+      "only_b_correct": 23
+    }
+  },
+  "lexical_overlap_diagnostic": {
+    "normalisation": "Unicode casefold; consistent with lowercase=True in HashingVectorizer",
+    "gold_rows_seen_in_weak_train": 382,
+    "gold_rows_unseen_in_weak_train": 98,
+    "seen_fraction": 0.7958333333333333,
+    "gold_unique_token_forms_casefold": 196,
+    "train_unique_token_forms_casefold": 212,
+    "shared_unique_token_forms_casefold": 106,
+    "models": {
+      "best_quantum": {
+        "seen_accuracy": 0.9921465968586387,
+        "unseen_accuracy": 0.5816326530612245
+      },
+      "tuned_full64_rbf": {
+        "seen_accuracy": 0.9921465968586387,
+        "unseen_accuracy": 0.7448979591836735
+      }
+    }
+  },
+  "exact_pair_deduplication_sensitivity": {
+    "policy": "retain the first row for each exact case-sensitive (page, token) pair",
+    "n_rows": 450,
+    "removed_repeated_rows": 30,
+    "models": {
+      "best_quantum": {
+        "accuracy": 0.9022222222222223,
+        "f1_macro": 0.9094596702575636
+      },
+      "tuned_full64_rbf": {
+        "accuracy": 0.9377777777777778,
+        "f1_macro": 0.9397714643476492
+      }
+    },
+    "mcnemar_best_quantum_vs_tuned_full64_rbf": {
+      "p_value": 0.005222879350185395,
+      "only_a_correct": 7,
+      "only_b_correct": 23
     }
   }
 }

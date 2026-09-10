@@ -53,6 +53,13 @@ def context_for_token(page_name, token, width=100):
 
 
 def main():
+    completed = OUT / "gold_labels.csv"
+    if completed.exists():
+        raise SystemExit(
+            "Refusing to regenerate the frozen completed audit while "
+            "manual_gold/gold_labels.csv exists. Move it deliberately only when "
+            "creating a genuinely new independently reviewed audit."
+        )
     tokens_path = PILOT / "results" / "entity_tokens.json"
     if not tokens_path.exists():
         raise SystemExit("Missing entity_tokens.json. Run build_entity_dataset.py first.")

@@ -2,23 +2,21 @@
   "note": "Extra classical validation experiments for reviewer-facing sanity checks.",
   "manual_gold_label_quality": {
     "n": 480,
-    "weak_matches_gold": 462,
-    "accuracy": 0.9625,
+    "weak_matches_gold": 469,
+    "accuracy": 0.9770833333333333,
     "gold_label_counts": {
-      "PLACE": 85,
+      "PLACE": 82,
       "MONTH": 80,
-      "NUMBER": 82,
-      "ROLE": 84,
+      "NUMBER": 81,
+      "ROLE": 80,
       "PERSON": 74,
-      "OTHER": 75
+      "OTHER": 83
     },
     "disagreements": {
-      "PERSON->PLACE": 5,
-      "PERSON->OTHER": 3,
-      "OTHER->PLACE": 2,
+      "PERSON->PLACE": 4,
+      "PERSON->OTHER": 4,
       "PLACE->PERSON": 2,
-      "OTHER->NUMBER": 2,
-      "OTHER->ROLE": 4
+      "OTHER->NUMBER": 1
     }
   },
   "results": [
@@ -44,67 +42,67 @@
       },
       "models": {
         "logistic_regression": {
-          "accuracy": 0.8809523809523809,
-          "macro_f1": 0.8782607172877556,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.95      1.00      0.98        42\n      NUMBER       0.93      0.98      0.95        42\n       OTHER       0.78      0.76      0.77        42\n      PERSON       0.71      0.64      0.68        42\n       PLACE       0.95      0.93      0.94        42\n        ROLE       0.93      0.98      0.95        42\n\n    accuracy                           0.88       252\n   macro avg       0.88      0.88      0.88       252\nweighted avg       0.88      0.88      0.88       252\n"
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8854524255814838,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.93      1.00      0.97        42\n      NUMBER       0.84      0.98      0.90        42\n       OTHER       0.79      0.74      0.77        42\n      PERSON       0.85      0.69      0.76        42\n       PLACE       0.91      1.00      0.95        42\n        ROLE       1.00      0.93      0.96        42\n\n    accuracy                           0.89       252\n   macro avg       0.89      0.89      0.89       252\nweighted avg       0.89      0.89      0.89       252\n"
         },
         "linear_svc": {
-          "accuracy": 0.8809523809523809,
-          "macro_f1": 0.8783339134796896,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.95      1.00      0.98        42\n      NUMBER       0.95      0.98      0.96        42\n       OTHER       0.78      0.74      0.76        42\n      PERSON       0.67      0.62      0.64        42\n       PLACE       1.00      0.98      0.99        42\n        ROLE       0.91      0.98      0.94        42\n\n    accuracy                           0.88       252\n   macro avg       0.88      0.88      0.88       252\nweighted avg       0.88      0.88      0.88       252\n"
+          "accuracy": 0.8611111111111112,
+          "macro_f1": 0.8546014102831379,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.89      1.00      0.94        42\n      NUMBER       0.79      0.98      0.87        42\n       OTHER       0.79      0.71      0.75        42\n      PERSON       0.80      0.57      0.67        42\n       PLACE       0.89      0.98      0.93        42\n        ROLE       1.00      0.93      0.96        42\n\n    accuracy                           0.86       252\n   macro avg       0.86      0.86      0.85       252\nweighted avg       0.86      0.86      0.85       252\n"
         },
         "rbf_svc_full64": {
-          "accuracy": 0.9484126984126984,
-          "macro_f1": 0.9487937336178268,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       1.00      1.00      1.00        42\n      NUMBER       1.00      0.98      0.99        42\n       OTHER       0.90      0.86      0.88        42\n      PERSON       0.82      0.88      0.85        42\n       PLACE       0.98      1.00      0.99        42\n        ROLE       1.00      0.98      0.99        42\n\n    accuracy                           0.95       252\n   macro avg       0.95      0.95      0.95       252\nweighted avg       0.95      0.95      0.95       252\n"
+          "accuracy": 0.9206349206349206,
+          "macro_f1": 0.9222190641287531,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       1.00      1.00      1.00        42\n      NUMBER       1.00      0.95      0.98        42\n       OTHER       0.80      0.83      0.81        42\n      PERSON       0.78      0.83      0.80        42\n       PLACE       0.98      0.98      0.98        42\n        ROLE       1.00      0.93      0.96        42\n\n    accuracy                           0.92       252\n   macro avg       0.92      0.92      0.92       252\nweighted avg       0.92      0.92      0.92       252\n"
         },
         "knn_5": {
-          "accuracy": 0.8611111111111112,
-          "macro_f1": 0.8516103362165981,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.91      1.00      0.95        42\n      NUMBER       0.78      1.00      0.88        42\n       OTHER       0.90      0.64      0.75        42\n      PERSON       0.86      0.57      0.69        42\n       PLACE       0.82      1.00      0.90        42\n        ROLE       0.93      0.95      0.94        42\n\n    accuracy                           0.86       252\n   macro avg       0.87      0.86      0.85       252\nweighted avg       0.87      0.86      0.85       252\n"
+          "accuracy": 0.8134920634920635,
+          "macro_f1": 0.805812561749268,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.76      1.00      0.87        42\n      NUMBER       0.82      0.95      0.88        42\n       OTHER       0.87      0.64      0.74        42\n      PERSON       0.62      0.50      0.55        42\n       PLACE       0.86      0.88      0.87        42\n        ROLE       0.95      0.90      0.93        42\n\n    accuracy                           0.81       252\n   macro avg       0.81      0.81      0.81       252\nweighted avg       0.81      0.81      0.81       252\n"
         }
       }
     },
     {
       "split": "weak_labels_page_level_split",
-      "n_train": 10402,
-      "n_test": 4401,
+      "n_train": 10522,
+      "n_test": 4611,
       "train_label_counts": {
-        "ROLE": 971,
-        "PERSON": 4477,
-        "OTHER": 1864,
-        "NUMBER": 1832,
-        "PLACE": 888,
-        "MONTH": 370
+        "OTHER": 1794,
+        "PLACE": 944,
+        "PERSON": 4539,
+        "NUMBER": 1888,
+        "MONTH": 378,
+        "ROLE": 979
       },
       "test_label_counts": {
-        "PLACE": 421,
-        "MONTH": 173,
-        "ROLE": 413,
-        "OTHER": 754,
-        "PERSON": 1826,
-        "NUMBER": 814
+        "NUMBER": 840,
+        "PERSON": 1886,
+        "MONTH": 182,
+        "ROLE": 442,
+        "OTHER": 872,
+        "PLACE": 389
       },
       "models": {
         "logistic_regression": {
-          "accuracy": 0.8777550556691661,
-          "macro_f1": 0.9075892020345608,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.93      1.00      0.96       173\n      NUMBER       0.94      1.00      0.97       814\n       OTHER       0.67      0.83      0.75       754\n      PERSON       0.92      0.78      0.85      1826\n       PLACE       0.92      0.98      0.95       421\n        ROLE       0.96      0.99      0.97       413\n\n    accuracy                           0.88      4401\n   macro avg       0.89      0.93      0.91      4401\nweighted avg       0.89      0.88      0.88      4401\n"
+          "accuracy": 0.8805031446540881,
+          "macro_f1": 0.907691560682947,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.91      1.00      0.95       182\n      NUMBER       0.93      0.99      0.96       840\n       OTHER       0.73      0.83      0.78       872\n      PERSON       0.92      0.80      0.85      1886\n       PLACE       0.93      0.97      0.95       389\n        ROLE       0.92      0.99      0.95       442\n\n    accuracy                           0.88      4611\n   macro avg       0.89      0.93      0.91      4611\nweighted avg       0.89      0.88      0.88      4611\n"
         },
         "linear_svc": {
-          "accuracy": 0.8782094978413997,
-          "macro_f1": 0.9081285344549906,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.96      1.00      0.98       173\n      NUMBER       0.93      1.00      0.96       814\n       OTHER       0.68      0.79      0.73       754\n      PERSON       0.91      0.80      0.85      1826\n       PLACE       0.94      0.97      0.95       421\n        ROLE       0.96      0.98      0.97       413\n\n    accuracy                           0.88      4401\n   macro avg       0.90      0.92      0.91      4401\nweighted avg       0.88      0.88      0.88      4401\n"
+          "accuracy": 0.8763825634352636,
+          "macro_f1": 0.9069162889757488,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.94      1.00      0.97       182\n      NUMBER       0.92      0.99      0.96       840\n       OTHER       0.73      0.75      0.74       872\n      PERSON       0.89      0.83      0.86      1886\n       PLACE       0.96      0.97      0.96       389\n        ROLE       0.93      0.99      0.96       442\n\n    accuracy                           0.88      4611\n   macro avg       0.89      0.92      0.91      4611\nweighted avg       0.88      0.88      0.88      4611\n"
         },
         "rbf_svc_full64": {
-          "accuracy": 0.9834128607134742,
-          "macro_f1": 0.9858031308152663,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.99      1.00      0.99       173\n      NUMBER       1.00      1.00      1.00       814\n       OTHER       0.98      0.95      0.96       754\n      PERSON       0.98      0.99      0.98      1826\n       PLACE       1.00      0.98      0.99       421\n        ROLE       0.99      0.99      0.99       413\n\n    accuracy                           0.98      4401\n   macro avg       0.99      0.98      0.99      4401\nweighted avg       0.98      0.98      0.98      4401\n"
+          "accuracy": 0.9833008024289742,
+          "macro_f1": 0.9859255999239309,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.99      1.00      0.99       182\n      NUMBER       1.00      1.00      1.00       840\n       OTHER       0.99      0.94      0.97       872\n      PERSON       0.97      0.99      0.98      1886\n       PLACE       0.99      0.98      0.99       389\n        ROLE       0.99      0.99      0.99       442\n\n    accuracy                           0.98      4611\n   macro avg       0.99      0.98      0.99      4611\nweighted avg       0.98      0.98      0.98      4611\n"
         },
         "knn_5": {
-          "accuracy": 0.9668257214269484,
-          "macro_f1": 0.9682496354636992,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.95      1.00      0.97       173\n      NUMBER       0.97      1.00      0.98       814\n       OTHER       0.95      0.94      0.94       754\n      PERSON       0.98      0.95      0.97      1826\n       PLACE       0.94      0.99      0.96       421\n        ROLE       0.97      0.99      0.98       413\n\n    accuracy                           0.97      4401\n   macro avg       0.96      0.98      0.97      4401\nweighted avg       0.97      0.97      0.97      4401\n"
+          "accuracy": 0.9642160052049447,
+          "macro_f1": 0.9641615173075685,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.92      1.00      0.96       182\n      NUMBER       0.97      1.00      0.99       840\n       OTHER       0.96      0.93      0.95       872\n      PERSON       0.97      0.95      0.96      1886\n       PLACE       0.93      0.98      0.96       389\n        ROLE       0.96      0.99      0.97       442\n\n    accuracy                           0.96      4611\n   macro avg       0.95      0.98      0.96      4611\nweighted avg       0.96      0.96      0.96      4611\n"
         }
       }
     },
@@ -113,41 +111,41 @@
       "n_train": 588,
       "n_test": 480,
       "train_label_counts": {
-        "NUMBER": 98,
+        "PERSON": 98,
+        "ROLE": 98,
+        "PLACE": 98,
         "MONTH": 98,
         "OTHER": 98,
-        "PLACE": 98,
-        "PERSON": 98,
-        "ROLE": 98
+        "NUMBER": 98
       },
       "test_label_counts": {
-        "PLACE": 85,
+        "PLACE": 82,
         "MONTH": 80,
-        "NUMBER": 82,
-        "ROLE": 84,
+        "NUMBER": 81,
+        "ROLE": 80,
         "PERSON": 74,
-        "OTHER": 75
+        "OTHER": 83
       },
       "models": {
         "logistic_regression": {
-          "accuracy": 0.8604166666666667,
-          "macro_f1": 0.8540936778076937,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.94      1.00      0.97        80\n      NUMBER       0.91      0.96      0.93        82\n       OTHER       0.75      0.65      0.70        75\n      PERSON       0.65      0.70      0.68        74\n       PLACE       0.89      0.88      0.89        85\n        ROLE       0.99      0.93      0.96        84\n\n    accuracy                           0.86       480\n   macro avg       0.86      0.86      0.85       480\nweighted avg       0.86      0.86      0.86       480\n"
+          "accuracy": 0.9041666666666667,
+          "macro_f1": 0.9004298210208678,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.95      1.00      0.98        80\n      NUMBER       0.88      0.98      0.92        81\n       OTHER       0.86      0.80      0.82        83\n      PERSON       0.79      0.72      0.75        74\n       PLACE       0.95      0.95      0.95        82\n        ROLE       0.97      0.97      0.97        80\n\n    accuracy                           0.90       480\n   macro avg       0.90      0.90      0.90       480\nweighted avg       0.90      0.90      0.90       480\n"
         },
         "linear_svc": {
-          "accuracy": 0.85625,
-          "macro_f1": 0.8481102125755985,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.91      1.00      0.95        80\n      NUMBER       0.88      0.99      0.93        82\n       OTHER       0.82      0.65      0.73        75\n      PERSON       0.64      0.66      0.65        74\n       PLACE       0.90      0.87      0.89        85\n        ROLE       0.95      0.93      0.94        84\n\n    accuracy                           0.86       480\n   macro avg       0.85      0.85      0.85       480\nweighted avg       0.86      0.86      0.85       480\n"
+          "accuracy": 0.875,
+          "macro_f1": 0.8679419953954449,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.95      1.00      0.98        80\n      NUMBER       0.87      0.95      0.91        81\n       OTHER       0.81      0.75      0.78        83\n      PERSON       0.75      0.61      0.67        74\n       PLACE       0.93      0.95      0.94        82\n        ROLE       0.91      0.97      0.94        80\n\n    accuracy                           0.88       480\n   macro avg       0.87      0.87      0.87       480\nweighted avg       0.87      0.88      0.87       480\n"
         },
         "rbf_svc_full64": {
-          "accuracy": 0.9,
-          "macro_f1": 0.897508152940112,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.99      1.00      0.99        80\n      NUMBER       0.99      0.96      0.98        82\n       OTHER       0.77      0.73      0.75        75\n      PERSON       0.70      0.84      0.77        74\n       PLACE       0.95      0.92      0.93        85\n        ROLE       1.00      0.93      0.96        84\n\n    accuracy                           0.90       480\n   macro avg       0.90      0.90      0.90       480\nweighted avg       0.91      0.90      0.90       480\n"
+          "accuracy": 0.9416666666666667,
+          "macro_f1": 0.9409395115287172,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.99      1.00      0.99        80\n      NUMBER       0.96      0.99      0.98        81\n       OTHER       0.92      0.83      0.87        83\n      PERSON       0.80      0.89      0.85        74\n       PLACE       0.98      0.96      0.97        82\n        ROLE       1.00      0.97      0.99        80\n\n    accuracy                           0.94       480\n   macro avg       0.94      0.94      0.94       480\nweighted avg       0.94      0.94      0.94       480\n"
         },
         "knn_5": {
-          "accuracy": 0.7875,
-          "macro_f1": 0.7662237612378754,
-          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.90      1.00      0.95        80\n      NUMBER       0.77      0.93      0.84        82\n       OTHER       0.63      0.41      0.50        75\n      PERSON       0.60      0.51      0.55        74\n       PLACE       0.80      0.92      0.85        85\n        ROLE       0.91      0.89      0.90        84\n\n    accuracy                           0.79       480\n   macro avg       0.77      0.78      0.77       480\nweighted avg       0.77      0.79      0.77       480\n"
+          "accuracy": 0.8375,
+          "macro_f1": 0.8291580570781188,
+          "classification_report": "              precision    recall  f1-score   support\n\n       MONTH       0.83      1.00      0.91        80\n      NUMBER       0.79      0.93      0.85        81\n       OTHER       0.84      0.58      0.69        83\n      PERSON       0.81      0.64      0.71        74\n       PLACE       0.79      0.94      0.86        82\n        ROLE       0.97      0.94      0.96        80\n\n    accuracy                           0.84       480\n   macro avg       0.84      0.84      0.83       480\nweighted avg       0.84      0.84      0.83       480\n"
         }
       }
     }

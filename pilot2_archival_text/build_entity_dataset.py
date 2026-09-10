@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 Builds a weakly-labeled (distant-supervision) token dataset from real
-transcriptions of metric-book / parish civil-registry material from Krasnik,
-1918-1921:
-page scans (.jpg) + line-level transcription (.txt) + PAGE-XML from Transkribus.
+transcriptions of metric-book / parish civil-registry material from Kraśnik.
+The archive-listed unit spans 1917-1921; the working corpus primarily contains
+1918 birth-register material plus front/index material and later cross-references.
+The deposited inputs are line-level transcription (.txt) and PAGE-XML exports
+from a Transkribus/PyLaia-assisted workflow; source scans are not deposited.
 
 Method: distant supervision via gazetteers (place names, social roles, months,
 number-words) plus a capitalization heuristic for person names (capitalized,
@@ -11,9 +13,8 @@ not in any other gazetteer, not in a template-boilerplate stopword list).
 This is standard practice for low-resource / historical NLP - we do not claim
 this is manually annotated ground truth.
 
-By default this reads the full 99-page corpus bundled in
-../data/krasnik_1918_1921_metric_books (matches the numbers reported in the
-paper). A smaller 30-page smoke-test sample is also available in
+By default this reads the full 100-page corpus bundled in
+../data/krasnik_1918_1921_metric_books. A smaller 30-page smoke-test sample is also available in
 ../data/sample_transcriptions if you just want a fast sanity check. Override
 with the ARCHIVE_DATA_DIR env var to point at your own corpus.
 """

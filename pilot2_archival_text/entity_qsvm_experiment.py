@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Pilot 2: classification of tokens from real birth-act records (parish of
-Krasnik, 1918-1921) into 6 entity classes (PERSON, PLACE, MONTH, NUMBER,
+Pilot 2: classification of tokens from real civil-register transcriptions from
+Kraśnik (primarily 1918 birth-register material) into 6 token categories (PERSON, PLACE, MONTH, NUMBER,
 ROLE, OTHER) obtained via distant supervision (see build_entity_dataset.py) -
 classical SVM (RBF) vs. exact quantum fidelity kernel (statevector simulation,
 Qiskit 2.5, no qiskit-aer).
@@ -38,11 +38,11 @@ from qiskit.quantum_info import Statevector
 RNG = 42
 OUT = Path(__file__).parent / "results"
 OUT.mkdir(exist_ok=True)
-# With the full 99-page corpus these give 140 tokens/class (100 train / 40 test),
-# matching the numbers reported in the paper. The bundled 30-page demo sample
+# With the full 100-page corpus these request 140 tokens/class; the stratified
+# 70/30 split below yields 98 training and 42 test rows per class. The bundled 30-page demo sample
 # has fewer tokens for the rarer classes (e.g. MONTH) - load_balanced_subset()
 # automatically scales down to whatever is available, so the script always runs,
-# but exact numbers will only match the paper with the full corpus (see README).
+# but exact historical random-token outputs require the full corpus (see README).
 PER_CLASS_TRAIN = 100
 PER_CLASS_TEST = 40
 
@@ -105,7 +105,7 @@ def load_balanced_subset():
     if need < PER_CLASS_TRAIN + PER_CLASS_TEST:
         print(f"[warn] only {min_available} tokens available for the rarest class - "
               f"using {need}/class instead of {PER_CLASS_TRAIN + PER_CLASS_TEST}/class "
-              f"(run build_entity_dataset.py on the full 99-page corpus to match the paper exactly)")
+              f"(run build_entity_dataset.py on the full 100-page corpus to reproduce the archived output)")
 
     rng = random.Random(RNG)
     texts, labels = [], []
@@ -270,14 +270,15 @@ def main():
 
     # full classification report for the best quantum and classical configs
     best_q = max(results, key=lambda r: r["quantum"]["accuracy"])
-    best_c = max(results, key=lambda r: r["classical_rbf"]["accuracy"])
     report_q = classification_report(best_q["_y_test"], best_q["_y_pred_q"], zero_division=0)
-    report_c = classification_report(best_c["_y_test"], best_c["_y_pred_c"], zero_division=0)
+    report_c = classification_report(
+        y_test, matched_tuned_predictions[best_q["n_qubits"]], zero_division=0
+    )
 
     # STATISTICAL SIGNIFICANCE. A single 70/30 split with 252 test tokens (42/class)
     # is a small sample: a handful of flipped predictions can move accuracy by
-    # several points. Point estimates alone (73.4% vs 89.3% vs 92.5%) invite the
-    # obvious reviewer question "is that gap real or sampling noise?". We answer
+    # several points. Point estimates alone invite the obvious reviewer question
+    # "is that gap real or sampling noise?". We answer
     # it two ways on the SAME test set (all configs share one train/test split,
     # so predictions are paired): a percentile bootstrap 95% CI per method, and
     # an exact McNemar test between the paired quantum/classical predictions.
@@ -335,7 +336,7 @@ def main():
 
     out = {
         "meta": {
-            "dataset": "tokens from metric-book / parish civil-registry transcriptions, Krasnik (1918-1921), "
+            "dataset": "tokens from metric-book / parish civil-registry transcriptions from Kraśnik (primarily 1918 birth-register material), "
                        "labeled via distant supervision (gazetteers + heuristics)",
             "n_train": len(idx_train), "n_test": len(idx_test),
             "classes": sorted(set(labels)),
@@ -347,6 +348,7 @@ def main():
         "significance": significance,
         "best_quantum_classification_report": report_q,
         "best_classical_classification_report": report_c,
+        "classification_report_note": "The quantum report is for the accuracy-selected quantum configuration; the classical report is for the tuned matched-dimensional RBF using the same dimensional budget.",
     }
     (OUT / "entity_qsvm_results.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\nSaved results: entity_qsvm_results.json")

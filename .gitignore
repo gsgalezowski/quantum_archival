@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db
+
+# Source scans are intentionally not redistributed in this release.
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.tif
+data/**/*.tiff
+
+# Pilot 3 image outputs depend on locally obtained, non-deposited scans.
+pilot3_archival_images/output/
+pilot3_archival_images/**/*.jpg
+pilot3_archival_images/**/*.jpeg
+pilot3_archival_images/**/*.png
+
+# Generated figures that reproduce full archival pages or scan excerpts.
+figures/page_with_line_annotations.png
+figures/word_segmentation_examples.png

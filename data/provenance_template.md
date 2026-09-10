@@ -9,7 +9,7 @@ Source portal: Szukaj w Archiwach
 Portal URL: <https://www.szukajwarchiwach.gov.pl>  
 Material type: Polish metric books / parish civil-registry material  
 Place: Krasnik  
-Date range used in this project: 1918-1921 (see note below on unit range)  
+Working-corpus scope: primarily 1918 birth-register material, plus front/index material and later cross-references
 Transcription author: Grzegorz Gałęzowski  
 Transcription tool: Transkribus/PyLaia  
 
@@ -54,15 +54,16 @@ Unit date range:
 ```
 
 **Date-range note (resolved).** The archival unit "Księga urodzeń" (sygn.
-35/1850/0/2.1/24) contains 345 scans covering 1917-1921 in full. The 99-page
-corpus used in this project is only a fragment of that unit, and its
-transcribed pages happen to fall in 1918-1921. This is expected and not an
-error: the unit itself is one of eight surviving "unikat" birth-register
-volumes in the fonds, sygn. 1-4, 11, 13, 20, 24, jointly covering 1890-1921
-(see fonds-level description below). The paper should keep "1918-1921" for
-the transcribed working corpus, but the citation sentence should describe the
-cited unit's full range as 1917-1921 so the two numbers are not read as
-contradictory.
+35/1850/0/2.1/24) contains 345 scans covering 1917-1921 in full. The 100-page
+working corpus is treated as a purposive fragment of that unit because the
+release documentation records no probability-sampling protocol. Automated year and
+genre signals show primarily 1918 birth-register material, together with
+front/index or administrative material and later cross-references; they do not
+support describing every deposited page as dating from 1918-1921. The unit is
+one of eight surviving "unikat" birth-register volumes in the fonds, sygn.
+1-4, 11, 13, 20, 24, jointly covering 1890-1921 (see fonds-level description
+below). The archival citation should retain the unit's full 1917-1921 range,
+while the corpus description should state its narrower, heterogeneous content.
 
 ## Fonds-Level Context (zespół 35/1850/0)
 
@@ -93,8 +94,7 @@ note), relevant for the paper's data section:**
   Christian denominations, Jewish population) were registered separately.
 - Acts were written in Polish until 1867, in Russian from 1868, with dating
   by the Julian calendar (12-13 days behind Gregorian) during the Russian
-  period. This project's corpus (1917/1918-1921) postdates the Russian
-  period and is written in Polish, consistent with the transcriptions.
+  period. The deposited transcriptions are in Polish.
 - Parish seat: Kraśnik, diecezja lubelska, dekanat janowski, kościół pw.
   Wniebowzięcia NMP.
 - **Localities belonging to the parish** (useful as an authoritative

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "dataset": "Real cropped word images from the Kraśnik civil-registry scans (archivist-verified, see pilot3_archiwalne_wycinki/DO_ARCHIWISTY/lista_robocza.csv). Not committed to this repository -- see data/README.md.",
+    "dataset": "Historical exploratory run on 144 locally selected word images from the Kraśnik scans. The crops and selection/verification worklist are not deposited, so sample membership and image-level checking cannot be independently verified from this release.",
     "classes": [
       "MONTH",
       "NUMBER",
@@ -235,7 +235,7 @@
     }
   ],
   "significance": {
-    "note": "Sample size is very small (144 images, 24/class; ~43 test images after a stratified 70/30 split). 95% CIs are percentile bootstrap (2000 resamples); McNemar uses the exact binomial test on discordant pairs. Read all of this as exploratory -- wide, likely overlapping intervals are expected at this N, not a defect in the analysis.",
+    "note": "Sample size is very small (144 images, 24/class; 44 test images after a stratified 70/30 split). 95% CIs are percentile bootstrap (2000 resamples); McNemar uses the exact binomial test on discordant pairs. Read all of this as exploratory -- wide, likely overlapping intervals are expected at this N, not a defect in the analysis.",
     "best_quantum_vs_classical": {
       "config": "4q zz reps=2",
       "quantum_accuracy": 0.29545454545454547,

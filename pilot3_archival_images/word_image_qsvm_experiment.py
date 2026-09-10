@@ -9,7 +9,8 @@ proxy. Six classes, matching Pilot 2's entity categories: PERSON, PLACE,
 MONTH, NUMBER, ROLE, OTHER.
 
 This is a much smaller, more exploratory dataset than Pilots 1-2 (144
-hand-verified images, 24 per class) -- results here have wide statistical
+locally retained images, 24 per class; the selection and verification materials
+are not deposited) -- results here have wide statistical
 uncertainty and should be read as illustrative, not as a replacement for
 Pilot 2's token-based result.
 
@@ -248,9 +249,10 @@ def main():
             del r[k]
 
     meta = {
-        "dataset": "Real cropped word images from the Kraśnik civil-registry scans "
-                   "(archivist-verified, see pilot3_archiwalne_wycinki/DO_ARCHIWISTY/lista_robocza.csv). "
-                   "Not committed to this repository -- see data/README.md.",
+        "dataset": "Real cropped word images from the Kraśnik civil-registry scans, "
+                   "described by the original local workflow as archivist-verified. "
+                   "The crops and verification worklist are not deposited, so that "
+                   "status cannot be independently checked from this release; see data/README.md.",
         "classes": list(le.classes_),
         "n_total": len(X_flat),
         "n_train": len(idx_train),

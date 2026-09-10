@@ -1,155 +1,80 @@
-# Archival Text and Word-Image Dataset for Kernel-Based Historical Document Analysis
+# Manually Verified Polish Civil-Register Transcriptions and Weak Token Labels
 
-This repository provides a reusable dataset and reproducible workflow for
-historical-document analysis on Polish civil-registry records from Kraśnik,
-1918-1921. It is prepared as the companion repository for a data paper intended
-for the *Journal of Open Humanities Data*.
+This repository contains a deliberately small, collection-specific research package derived from Polish civil-register material associated with Kraśnik. It is intended for inspectable workflow evaluation, teaching, weak-supervision audits, and exploratory method comparison. It is not a statistically representative corpus, a production HTR benchmark, a gold-standard named-entity recognition dataset, or evidence of quantum advantage.
 
-The repository is framed as archival-science and digital-humanities
-infrastructure. The quantum-kernel experiments included here are a documented
-reuse case and benchmarking workflow. They do not claim quantum advantage and
-they do not claim that current quantum hardware improves archival practice.
-All quantum-kernel results are exact statevector simulations of small circuits
-run on classical hardware.
+## Archived release
 
-## Contents
+- This release (v1.0.0) version DOI: <https://doi.org/10.5281/zenodo.22695369>
+- Release-family concept DOI: <https://doi.org/10.5281/zenodo.21795493>
+- Previous published v0.1 record DOI: <https://doi.org/10.5281/zenodo.21795494>
+- GitHub: <https://github.com/gsgalezowski/quantum_archival>
 
-The release contains:
+Cite the exact version DOI (v1.0.0) when reproducing reported results; use the concept DOI to refer to the evolving release family.
 
-- 99 manually prepared page-level text transcriptions from a public archival
-  source, with PAGE-XML files where available;
-- a 30-page text subset for quick smoke tests;
-- weak token-level entity labels generated from archival regularities;
-- a 480-token manually checked gold-label set;
-- scripts for building token datasets and running classical and quantum-kernel
-  baselines;
-- result JSON files for the reported pilot studies;
-- figures and article files documenting the exploratory analysis;
-- provenance notes that identify the source unit in Szukaj w Archiwach.
+## Scope and contents
 
-Original scan images are not redistributed in this repository. The source
-scans are public archival materials available through Szukaj w Archiwach:
+The prepared revised release contains:
 
-<https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927>
+- 100 paired UTF-8 TXT and PAGE-XML files from archival unit 35/1850/0/2.1/24;
+- a 30-file subset for smoke tests;
+- weak token-category labels generated from lexical rules and gazetteers;
+- a 480-row candidate-stratified manually reviewed audit sample;
+- scripts for dataset preparation and illustrative classical and simulated quantum fidelity-kernel experiments;
+- result JSON files, figures, provenance documentation, a data dictionary, checksums, and a file manifest.
 
-## Repository Layout
+The author manually transcribed, corrected, and checked all 100 TXT files against the scans in a Transkribus/PyLaia-assisted workflow. TXT and PAGE-XML are parallel exports from the same workflow, not independent references. After empty-line and whitespace normalization, 99 of 100 pairs match; page 99 PAGE-XML has two additional standalone `aktu` header lines, documented in `data/README.md`. Model identifiers and platform status fields vary across pages and are preserved in `data/source_file_manifest.csv`; those fields describe workflow state and do not override the documented TXT check. The separate 480-row audit concerns token-category assignments and does not establish a character or word error rate.
 
-```text
-article/
-  article.tex
-  article.pdf
-  references.bib
+Before public release, the non-standard Transkribus metadata extension and its temporary access/account fields were removed from PAGE-XML, while stable identifiers/status and original timestamps were copied to `data/transkribus_export_metadata.csv` and the manifest. Floating-point export coordinates were rounded to integers and timestamps normalised to equivalent UTC `Z` values, as required by the PAGE specification; transcription text was unchanged. All 100 public XML files pass the bundled official PAGE 2013-07-15 XSD. The repeatable step is `python tools/sanitize_pagexml_metadata.py`, and release validation is performed by `python tools/build_release_zip.py --check-only`.
 
-data/
-  README.md
-  provenance_template.md
-  krasnik_1918_1921_metric_books/
-  sample_transcriptions/
+The archival unit is listed for 1917–1921. Released files primarily contain 1918 birth-register material, as well as front/index or administrative material and later cross-references. Because the release documentation records no probability-sampling protocol, this working sample is treated as purposive rather than homogeneous or representative. `data/source_file_manifest.csv` records machine-extracted year and genre signals as inspection aids, not author-verified descriptive labels.
 
-figures/
-  generate_figures/
-  *.png
-  *.pdf
+## What the labels mean
 
-pilot1_image_proxy/
-  qsvm_experiment.py
-  results/qsvm_results.json
+The six labels form a weakly supervised multiclass token-category scheme, not contextual or span-level NER:
 
-pilot2_archival_text/
-  build_entity_dataset.py
-  entity_qsvm_experiment.py
-  classical_validation_experiments.py
-  gold_qsvm_validation.py
-  manual_gold/gold_labels.csv
-  results/*.json
+- `PERSON`: a token proposed as a personal name;
+- `PLACE`: a token proposed as a toponym; no semantic relation such as birth, residence, or registration place is encoded;
+- `MONTH`: a month expression;
+- `NUMBER`: a numerical or number-word expression;
+- `ROLE`: a selected occupational, social, religious, or administrative role term;
+- `OTHER`: the residual class outside the five target categories.
 
-pilot3_archival_images/
-  crop_words_from_scans.py
-  word_image_qsvm_experiment.py
-  results/word_image_qsvm_results.json
+See `pilot2_archival_text/DATA_DICTIONARY.md` for inclusions, exclusions, limitations, and file schemas.
 
-CITATION.cff
-DATA_LICENSE.md
-LICENSE
-requirements.txt
-```
-
-## Data Source
+## Source and provenance
 
 - Archive: Archiwum Państwowe w Lublinie
 - Fonds: Akta stanu cywilnego Parafii Rzymskokatolickiej w Kraśniku
 - Unit signature: 35/1850/0/2.1/24
 - Unit title: Księga urodzeń
-- Unit date range: 1917-1921
-- Project corpus: selected transcribed pages from 1918-1921
-- Source portal: Szukaj w Archiwach
-- Source URL: <https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927>
+- Archive-listed range: 1917–1921
+- Portal: Szukaj w Archiwach
+- Unit URL: <https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927>
 
-## Quick Start
+Original scan images, raster excerpts, and word-image crops are not included in this repository release. The word-image code and numerical results are retained only as an exploratory, partially reproducible workflow component. Two previously generated raster figures reproducing archival imagery were removed from v1.0.0. Two terminal screenshots from the historical 99-page run were also removed because their printed counts and results do not describe the revised 100-page release; current numerical results are supplied in JSON. This release therefore does not claim to contain a reusable word-image dataset.
 
-Install the Python dependencies:
+## Reproduction
 
-```bash
-pip install -r requirements.txt
-```
-
-Run the token-dataset build and main text experiments:
+Create a fresh Python environment and install dependencies from `requirements.txt`:
 
 ```bash
+python -m pip install -r requirements.txt
 python pilot2_archival_text/build_entity_dataset.py
 python pilot2_archival_text/entity_qsvm_experiment.py
 python pilot2_archival_text/classical_validation_experiments.py
 python pilot2_archival_text/gold_qsvm_validation.py
 ```
 
-Run the image-proxy experiment:
+The reported quantum kernels are exact statevector simulations on classical hardware. They are simulated quantum fidelity kernels, not quantum-inspired classical algorithms and not QPU experiments. The manual-audit transfer test is lexically non-independent: 382/480 rows reuse a case-folded token form present in weak-label training. On the 98 unseen-form rows, accuracy is 74.5% for the tuned 64-feature RBF and 58.2% for the selected simulated quantum kernel. Row-weighted accuracy is 94.2% and 90.8%; after retaining one row per exact case-sensitive `(page, token)` pair it is 93.8% and 90.2%. Results are therefore exploratory reuse demonstrations, not estimates of transfer to unseen vocabulary.
 
-```bash
-python pilot1_image_proxy/qsvm_experiment.py
-```
+Pilot 1 uses `sklearn` digits only as a code sanity check. Pilot 3 is retained as a clearly marked historical exploratory artifact requiring locally retained, non-deposited crops; it is not primary evidence for the data paper and is not fully reproducible from this release.
 
-Pilot 3 requires a local folder containing the original scans downloaded from
-Szukaj w Archiwach. The repository does not include those scan images.
+The long QML manuscript that accompanied v0.1 reported the historical 99-page run. It is preserved in the previous Git tag and Zenodo version but removed from the v1.0.0 working tree and archive because it is not the revised JOHD data paper. The revised release results are the machine-readable files under the pilot directories and the description in this README.
 
-```bash
-python pilot3_archival_images/crop_words_from_scans.py ^
-  --scans-dir C:\path\to\local\scans ^
-  --gold-csv pilot2_archival_text\manual_gold\gold_labels.csv ^
-  --out-dir C:\path\to\local\crops ^
-  --per-class 200
-```
+## Versioning
 
-After manual verification of cropped word images:
+Corrections are issued as new immutable Zenodo versions with a matching Git tag and a changelog entry. Older versions remain available. The concept DOI identifies the release family. Versioning documents changes and does not imply eventual perfect precision or recall.
 
-```bash
-python pilot3_archival_images/word_image_qsvm_experiment.py ^
-  --images-dir C:\path\to\verified\word_images
-```
+## Licence and rights
 
-## Reported Pilot Results
-
-The strongest empirical result is conditional and should be read cautiously:
-on archival token classification, a quantum kernel is competitive with a tuned
-classical RBF SVM under the same 8-dimensional PCA feature budget. A classical
-RBF SVM using the full 64-dimensional representation remains numerically
-stronger. The real word-image pilot is explicitly exploratory and negative:
-both classical and quantum-kernel methods perform only modestly above chance
-on the small verified image set.
-
-These results are included to demonstrate one possible reuse of the archival
-dataset and workflow. The primary value of the release is the reusable
-historical-document dataset, provenance record, labels, scripts, and baseline
-results.
-
-## Citation
-
-Please cite the archived Zenodo release DOI once it is available. The
-repository metadata are provided in `CITATION.cff` and `.zenodo.json` so that
-GitHub and Zenodo can generate a stable citation automatically.
-
-## License
-
-Code is released under the MIT License. Derived transcriptions, labels,
-figures, documentation, and result files are released under CC BY 4.0 unless
-otherwise stated. Original archival scans are not redistributed here and are
-not relicensed by this repository. See `DATA_LICENSE.md` for details.
+Code is MIT-licensed; author-created transcriptions, labels, and documentation are CC BY 4.0. Source scans are not redistributed in this release. The Szukaj w Archiwach terms distinguish public-domain material, material whose rights belong to the State Treasury, and restricted third-party material; the item description controls. See `DATA_LICENSE.md` and `RELEASE_CHECKLIST.md`.

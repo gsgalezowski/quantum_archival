@@ -5,19 +5,37 @@
 `krasnik_1918_1921_metric_books/` contains the main text corpus used by the
 archival-token experiments:
 
-- 99 plain-text page transcriptions;
-- 99 PAGE-XML files where line-level layout/transcription data are available;
-- page numbers 1-100, with page 96 absent from this release.
+- 100 plain-text page transcriptions;
+- 100 PAGE-XML files with line-level layout/transcription data;
+- a complete local identifier sequence from 1 to 100.
 
 The files are derived from Polish civil-registry material from Kraśnik,
-Lublin Voivodeship, covering the project corpus years 1918-1921.
+Lublin Voivodeship. The archival unit is dated 1917-1921; the working corpus
+primarily contains 1918 birth-register material, with front or index material
+and later cross-references.
 
 The experiments use the `.txt` files by default. PAGE-XML files are included
 to document layout/transcription provenance and to support workflows that need
 line-level geometry.
 
-Original scan images are not included. They can be obtained from the public
-source unit in Szukaj w Archiwach.
+Public PAGE-XML files are sanitised to remove the non-schema
+`TranskribusMetadata` extension and its temporary access/account fields. Stable
+identifiers/status and original timestamps are retained in
+`transkribus_export_metadata.csv` and the manifest. Floating-point coordinate
+exports are rounded to integers and timestamps converted to equivalent UTC `Z`
+values, as required by the PAGE specification; transcription content is unchanged.
+All 100 files pass the bundled official XSD. Run
+`python tools/sanitize_pagexml_metadata.py` before regenerating the manifest if
+PAGE-XML files are replaced from original exports.
+
+The author manually transcribed and checked every released TXT against its scan.
+TXT and PAGE-XML are alternative exports from the same transcription workflow
+rather than independent ground-truth versions. A deterministic comparison that
+ignores empty lines and whitespace-only differences matches 99 of 100 pairs.
+For page 99, PAGE-XML contains two additional standalone `aktu` lines that are
+absent from TXT; both source exports are retained and the XML is not silently
+rewritten. Original scans are not included in this repository release and
+remain available from Szukaj w Archiwach.
 
 ## Sample Transcriptions
 
@@ -32,12 +50,15 @@ exactly match the full-corpus results because the sample is smaller.
 - Unit signature: 35/1850/0/2.1/24
 - Unit title: Księga urodzeń
 - Unit date range: 1917-1921
-- Project corpus: selected transcribed pages from 1918-1921
+- Project corpus: selected pages, primarily 1918 birth-register material, with front/index material and later cross-references
 - Direct URL: <https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/39314927>
 - Date accessed: 2026-07-05
 
-The cited archival unit spans 1917-1921. The project corpus is a selected
-fragment of that unit and uses pages whose contents fall in 1918-1921.
+The cited archival unit spans 1917-1921. The deposit contains the 100-page set
+supplied by the author for a small, transparent, collection-specific feasibility
+pilot. Because the release documentation records no probability-sampling
+protocol, the set is treated as purposive, not random or statistically
+representative.
 
 ## Rights and Reuse
 

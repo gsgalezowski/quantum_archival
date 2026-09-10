@@ -17,6 +17,7 @@ Optional manual gold set:
 """
 import csv
 import json
+import random
 from collections import Counter
 from pathlib import Path
 
@@ -31,6 +32,7 @@ from sklearn.svm import LinearSVC, SVC
 from sklearn.linear_model import LogisticRegression
 
 RNG = 42
+PER_CLASS_GOLD_TRANSFER_TRAIN = 98
 LABELS = ["MONTH", "NUMBER", "OTHER", "PERSON", "PLACE", "ROLE"]
 
 PILOT = Path(__file__).resolve().parent
@@ -188,7 +190,23 @@ def weak_train_gold_test(weak_records, gold_records):
         r for r in weak_records
         if (r["page"], r["text"]) not in gold_pairs
     ]
-    train_records, _ = balanced_token_split(non_gold_weak)
+    # Use exactly the same deterministic training sample as
+    # gold_qsvm_validation.py.  The earlier implementation sampled 140 rows
+    # with NumPy and then retained a 70% split, which also yielded 98 rows per
+    # class but was a different sample and therefore produced a confusing
+    # second RBF result for an apparently identical experiment.
+    rng = random.Random(RNG)
+    train_records = []
+    for label in LABELS:
+        items = [r for r in non_gold_weak if r["label"] == label]
+        if len(items) < PER_CLASS_GOLD_TRANSFER_TRAIN:
+            raise ValueError(
+                f"Not enough non-gold weak records for {label}: "
+                f"{len(items)} < {PER_CLASS_GOLD_TRANSFER_TRAIN}"
+            )
+        rng.shuffle(items)
+        train_records.extend(items[:PER_CLASS_GOLD_TRANSFER_TRAIN])
+    rng.shuffle(train_records)
     return train_records, gold_records
 
 

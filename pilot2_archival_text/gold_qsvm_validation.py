@@ -78,6 +78,63 @@ def weak_gold_agreement(gold_records):
     }
 
 
+def lexical_overlap_summary(train_records, gold_records, y_test, predictions):
+    """Report performance separately for seen and unseen lower-cased tokens."""
+    train_forms = {record["text"].casefold() for record in train_records}
+    seen = np.array([record["text"].casefold() in train_forms for record in gold_records])
+    summary = {
+        "normalisation": "Unicode casefold; consistent with lowercase=True in HashingVectorizer",
+        "gold_rows_seen_in_weak_train": int(seen.sum()),
+        "gold_rows_unseen_in_weak_train": int((~seen).sum()),
+        "seen_fraction": float(seen.mean()),
+        "gold_unique_token_forms_casefold": len({r["text"].casefold() for r in gold_records}),
+        "train_unique_token_forms_casefold": len(train_forms),
+        "shared_unique_token_forms_casefold": len(
+            train_forms & {r["text"].casefold() for r in gold_records}
+        ),
+        "models": {},
+    }
+    for name, prediction in predictions.items():
+        prediction = np.asarray(prediction)
+        summary["models"][name] = {
+            "seen_accuracy": float(accuracy_score(y_test[seen], prediction[seen])),
+            "unseen_accuracy": float(accuracy_score(y_test[~seen], prediction[~seen])),
+        }
+    return summary
+
+
+def exact_pair_deduplication_summary(gold_records, y_test, predictions):
+    """Report sensitivity to repeated exact (page, token) audit rows."""
+    seen = set()
+    indices = []
+    for index, record in enumerate(gold_records):
+        key = (record["page"], record["text"])
+        if key not in seen:
+            seen.add(key)
+            indices.append(index)
+    indices = np.asarray(indices, dtype=int)
+    summary = {
+        "policy": "retain the first row for each exact case-sensitive (page, token) pair",
+        "n_rows": int(len(indices)),
+        "removed_repeated_rows": int(len(gold_records) - len(indices)),
+        "models": {},
+    }
+    for name, prediction in predictions.items():
+        prediction = np.asarray(prediction)
+        summary["models"][name] = {
+            "accuracy": float(accuracy_score(y_test[indices], prediction[indices])),
+            "f1_macro": float(
+                f1_score(y_test[indices], prediction[indices], average="macro")
+            ),
+        }
+    summary["mcnemar_best_quantum_vs_tuned_full64_rbf"] = mcnemar_test(
+        y_test[indices],
+        np.asarray(predictions["best_quantum"])[indices],
+        np.asarray(predictions["tuned_full64_rbf"])[indices],
+    )
+    return summary
+
+
 def balanced_weak_training_records(weak_records, gold_records):
     gold_pairs = {(r["page"], r["text"]) for r in gold_records}
     non_gold_weak = [r for r in weak_records if (r["page"], r["text"]) not in gold_pairs]
@@ -243,6 +300,24 @@ def main():
         ),
     }
 
+    lexical_overlap = lexical_overlap_summary(
+        train_records,
+        gold_records,
+        y_test,
+        {
+            "best_quantum": best_q_pred,
+            "tuned_full64_rbf": pred_full,
+        },
+    )
+    exact_pair_deduplication = exact_pair_deduplication_summary(
+        gold_records,
+        y_test,
+        {
+            "best_quantum": best_q_pred,
+            "tuned_full64_rbf": pred_full,
+        },
+    )
+
     for r in results:
         del r["_pred"]
 
@@ -255,6 +330,12 @@ def main():
             "train_label_counts": dict(Counter(y_train)),
             "test_label_counts": dict(Counter(y_test)),
             "features": "HashingVectorizer char_wb (2,3)-gram, 64 features -> PCA to 4/8 for matched quantum/classical; full64 for classical control",
+            "gold_unique_page_token_pairs_exact": len(
+                {(r["page"], r["text"]) for r in gold_records}
+            ),
+            "gold_unique_page_token_pairs_casefold": len(
+                {(r["page"], r["text"].casefold()) for r in gold_records}
+            ),
         },
         "quantum_results": results,
         "classical_matched_controls": classical_matched,
@@ -265,6 +346,8 @@ def main():
         },
         "best_quantum": {k: v for k, v in best_q.items() if k != "_pred"},
         "significance": significance,
+        "lexical_overlap_diagnostic": lexical_overlap,
+        "exact_pair_deduplication_sensitivity": exact_pair_deduplication,
     }
     out_path = RESULTS / "gold_qsvm_validation_results.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")

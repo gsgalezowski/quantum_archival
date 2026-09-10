@@ -1,17 +1,17 @@
-# Pilot 3: Real Archival Word Images (preliminary, complete)
+# Pilot 3: historical exploratory archival-image workflow (partially reproducible)
 
-Status: complete (2026-07-05). 144 hand-verified word images (24/class)
-were cropped and classified. Quantum and classical accuracy are both
-close to chance level (16.7% for 6 classes) with no significant
-difference (McNemar p = 0.58) -- see Section 6 of the paper and the
-top-level `README.md` for the full result and interpretation.
+Status: historical exploratory run (2026-07-05). The local workflow selected
+144 word images (24/class) and classified them. The crops and selection worklist
+are not deposited, so neither sample membership nor image-level checking can be
+independently verified from this release. The numerical result is retained as a
+clearly bounded historical artifact, not as evidence supporting the data paper.
 
 ## What this is for
 
 Pilot 1 (`pilot1_image_proxy/`) uses `sklearn`'s handwritten-digit dataset
 as a stand-in for archival character images, because the PAGE-XML
 transcriptions only have line-level coordinates, not word- or
-glyph-level ones (see article, section 5.1). This folder builds toward
+glyph-level ones. This folder builds toward
 replacing that proxy with genuine cropped word images from the Kraśnik
 scans, using coordinates that already exist in the PAGE-XML files plus a
 classical (non-AI) image-processing heuristic for word boundaries within
@@ -66,9 +66,9 @@ Results are written to `results/word_image_qsvm_results.json`.
 
 Automatic word segmentation only succeeds on a minority of lines (cursive
 handwriting does not reliably separate into per-word column gaps). Most
-of the final 144 images were manually cropped by an archivist from an
-already-narrowed line image rather than fully automatically. Every image,
-automatic or manual, was human-verified; rejected/mismatched crops are
+of the final 144 images were manually cropped from an already-narrowed line
+image rather than fully automatically. The underlying selection and
+verification materials are not deposited, and rejected/mismatched crops are
 kept in a local `odrzucone/` folder for transparency rather than being
 discarded silently. This is expected, not a bug to fix -- the archivist
 QC step exists because of it.
@@ -80,4 +80,5 @@ six balanced classes) on this task. This should not be read as a failure
 of either method specifically: it indicates that six-way entity-category
 information, which is easy to recover from character-level text features
 (Pilot 2), is not obviously recoverable from 8x8-resolution pixel
-appearance of the same words. See Section 6.4 of the paper.
+appearance of the same words. This historical result is not part of the
+independently rerunnable text evidence supporting the data paper.
